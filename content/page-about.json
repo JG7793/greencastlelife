@@ -1,0 +1,105 @@
+{
+  "title": "About | Greencastle Life",
+  "desc": "The Greencastle Life approach: living well made effortless, vetted partners, privacy first, and care for people and place.",
+  "hero": {
+    "label": [
+      "01",
+      "About"
+    ],
+    "h": [
+      "Living well,",
+      "made *effortless*."
+    ],
+    "p": "Greencastle Life is a private lifestyle concierge membership, based in Miami."
+  },
+  "chapters": [
+    {
+      "label": [
+        "02",
+        "Our approach"
+      ],
+      "h": [
+        "Time is the",
+        "real *luxury*."
+      ],
+      "p": [
+        "Most people who come to us are not short of options. They are short of hours, and of someone they trust to choose well on their behalf.",
+        "So we do the choosing, the calling and the confirming. You tell one person what you would like, and it is arranged."
+      ],
+      "quote": "A good life should not need a project manager. That is what we are *for*."
+    },
+    {
+      "label": [
+        "03",
+        "Vetted partners"
+      ],
+      "h": [
+        "We meet them",
+        "*first*."
+      ],
+      "p": [
+        "Greencastle does not deliver services itself. We work with independent providers, and we are careful about who they are.",
+        "We look at craft, at conduct and at consistency, and we keep listening after the introduction is made. If a partner stops meeting the standard, they stop being a partner.",
+        "The standard is simple: personal attention, quality and discretion, and responsible choices."
+      ]
+    },
+    {
+      "label": [
+        "04",
+        "Privacy first"
+      ],
+      "h": [
+        "What you share",
+        "stays *here*."
+      ],
+      "p": [
+        "Our members value discretion, and so do we. We ask only for what we need to arrange your services.",
+        "We never ask for medical or health details. Where a service involves a licensed provider, that conversation belongs to you and to them."
+      ],
+      "quote": "Being known is a privilege. We treat it as *one*."
+    },
+    {
+      "label": [
+        "05",
+        "People and place"
+      ],
+      "h": [
+        "Care, in every",
+        "*direction*."
+      ],
+      "p": [
+        "Looking after members well means looking after the people who serve them, and the city that hosts us all.",
+        "It shapes who we partner with, what we use, and how we give back through our charity sponsors."
+      ]
+    }
+  ],
+  "founder": {
+    "label": [
+      "06",
+      "Founder"
+    ],
+    "h": [
+      "A personal",
+      "*approach*."
+    ],
+    "name": "Joy Perez",
+    "role": "Founder & curator",
+    "mono": "JP",
+    "p": "Joy brings her background in beauty and travel advising to a membership built around personal taste, thoughtful service and trusted relationships.",
+    "more": [
+      "Greencastle Life began with a simple observation: the people she looked after did not want more choices. They wanted one person who already knew their preferences, and who would quietly take care of the rest.",
+      "Today she meets every partner before a member does, and remains close to the membership itself. Each new member is welcomed personally."
+    ],
+    "noteLabel": "A note from Joy",
+    "note": "I built Greencastle Life to be the introduction I would want for myself: a few trusted people, chosen with care, and one conversation to arrange it all. I look forward to welcoming you.",
+    "quote": "Elevated living should feel personal, and easier to *arrange*.",
+    "cta": "Speak with us"
+  },
+  "next": {
+    "label": "ZEAL membership",
+    "h": [
+      "A membership",
+      "that *knows* you."
+    ]
+  }
+}

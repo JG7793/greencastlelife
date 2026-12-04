@@ -1,0 +1,67 @@
+{
+  "label": "Membership levels",
+  "h": [
+    "Three ways",
+    "*in*."
+  ],
+  "lead": "Each level builds on the one before. Your concierge will help you choose the one that fits.",
+  "list": [
+    {
+      "name": "Founders",
+      "kicker": "The first invitation",
+      "line": "Beauty and wellness access for our founding members.",
+      "benefits": [
+        "Curated beauty and wellness access",
+        "Member event invitations",
+        "Booking assistance within agreed limits",
+        "A personal welcome consultation"
+      ]
+    },
+    {
+      "name": "Circle Society",
+      "kicker": "A richer calendar",
+      "line": "Experience planning and guest privileges.",
+      "benefits": [
+        "All founding membership benefits",
+        "Quarterly experience planning",
+        "Priority requests and guest privileges",
+        "Travel planning within an agreed scope"
+      ]
+    },
+    {
+      "name": "Legacy",
+      "kicker": "Entirely personal",
+      "line": "Dedicated, personal lifestyle planning.",
+      "benefits": [
+        "Shared in a private conversation"
+      ]
+    }
+  ],
+  "alsoLabel": "Partnerships",
+  "also": [
+    {
+      "name": "Corporate Privilege",
+      "line": "Programs for employees and their families.",
+      "cta": "For companies and hotels",
+      "href": "#companies-and-hotels",
+      "attrs": ""
+    },
+    {
+      "name": "Corporate Affiliates",
+      "line": "For businesses offering services or member benefits.",
+      "cta": "Start a conversation",
+      "href": "#begin",
+      "attrs": "data-ctx-who=\"partner\""
+    },
+    {
+      "name": "Charity Sponsors",
+      "line": "For sponsors of charitable events and programs.",
+      "cta": "Start a conversation",
+      "href": "#begin",
+      "attrs": ""
+    }
+  ],
+  "note": "Annual dues are shared personally. Travel, treatments, tickets and supplier charges are additional unless expressly included.",
+  "entry": "Not ready for membership? You are welcome to explore our services and make an inquiry.",
+  "entryCta": "Explore services"
+}

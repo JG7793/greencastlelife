@@ -1,0 +1,146 @@
+{
+  "title": "Membership | Greencastle Life",
+  "desc": "Greencastle Life membership: a personal concierge, member rates across every world, and private experiences. By invitation, in Miami.",
+  "hero": {
+    "label": [
+      "01",
+      "Membership"
+    ],
+    "h": [
+      "To be",
+      "*known*,",
+      "everywhere."
+    ],
+    "p": "One relationship that opens every room in the house."
+  },
+  "story": {
+    "label": [
+      "02",
+      "The idea"
+    ],
+    "h": [
+      "Ask once.",
+      "We *remember*."
+    ],
+    "p": [
+      "Most services start from nothing each time. A new form, a new face, the same questions.",
+      "Greencastle begins once. Your concierge learns your preferences, your people and your pace, then arranges everything from there. The longer you are with us, the less you need to say."
+    ]
+  },
+  "how": {
+    "label": [
+      "03",
+      "How it works"
+    ],
+    "h": [
+      "Four steps,",
+      "then *ease*."
+    ],
+    "steps": [
+      {
+        "title": "Request an invitation",
+        "text": "Share your interests and the level of support you would like. It takes about two minutes."
+      },
+      {
+        "title": "A private conversation",
+        "text": "We talk through expectations, the scope of service and whether we are the right fit."
+      },
+      {
+        "title": "A personal welcome",
+        "text": "We confirm your membership terms and create your profile."
+      },
+      {
+        "title": "Ongoing curation",
+        "text": "We plan, arrange and refine, guided by what you tell us."
+      }
+    ]
+  },
+  "benefits": {
+    "label": [
+      "04",
+      "What members receive"
+    ],
+    "h": [
+      "Less to manage.",
+      "More to *enjoy*."
+    ]
+  },
+  "corporate": {
+    "label": [
+      "06",
+      "Companies & hotels"
+    ],
+    "h": [
+      "Membership,",
+      "for your *people*."
+    ],
+    "p": "Companies hold corporate memberships for their teams. Hotels hold them so guests can use Greencastle services on site.",
+    "link": "For companies and hotels"
+  },
+  "charity": {
+    "label": [
+      "07",
+      "Giving"
+    ],
+    "h": [
+      "Sponsors who",
+      "give *back*."
+    ],
+    "p": "Charity sponsors support Greencastle’s giving in the community that hosts us. If your organization would like to take part, tell us in your introduction and we will be in touch personally.",
+    "link": "Start a conversation"
+  },
+  "faq": {
+    "label": [
+      "08",
+      "Questions"
+    ],
+    "h": [
+      "Before you",
+      "*ask*."
+    ],
+    "items": [
+      {
+        "title": "How do I become a member?",
+        "text": "Begin with the short introduction. Your concierge will contact you personally to learn more and to share the membership options that suit you."
+      },
+      {
+        "title": "What does membership cost?",
+        "text": "Membership options and pricing are shared personally, once we know a little about how you live. Nothing is charged through this website."
+      },
+      {
+        "title": "Who provides the services?",
+        "text": "Every service is delivered by an independent partner provider that Greencastle has vetted. Your concierge makes the arrangement and stays with it until it is done."
+      },
+      {
+        "title": "Where do services take place?",
+        "text": "Often wherever you are: at home, in your hotel, at the office, or with one of our partners. Your concierge will confirm what is possible for each service and location."
+      },
+      {
+        "title": "I am only visiting Miami. Can I still use Greencastle?",
+        "text": "Yes. Many of our members are visitors, and a number of services can be arranged for the length of your stay."
+      },
+      {
+        "title": "How is my information handled?",
+        "text": "With discretion. We ask only for what we need to arrange your services, and we never ask for medical or health details. Our Privacy Policy explains more."
+      },
+      {
+        "title": "Can my company or hotel join?",
+        "text": "Yes. Corporate memberships are available for teams and for hotels whose guests would like to use Greencastle services on site."
+      }
+    ]
+  },
+  "cta": {
+    "h": [
+      "The door",
+      "is *open*."
+    ],
+    "p": "Request an invitation and your concierge will be in touch."
+  },
+  "next": {
+    "label": "Companies & Hotels",
+    "h": [
+      "For teams",
+      "and *guests*."
+    ]
+  }
+}

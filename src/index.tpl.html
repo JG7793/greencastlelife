@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{HOME_TITLE}}</title>
+<meta name="description" content="{{HOME_DESC}}">
+<link rel="canonical" href="https://www.greencastlelife.com/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#101C18">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Greencastle Life">
+<meta property="og:title" content="{{HOME_TITLE}}">
+<meta property="og:description" content="{{HOME_DESC}}">
+<meta property="og:url" content="https://www.greencastlelife.com/">
+<meta property="og:image" content="https://www.greencastlelife.com/og-image-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{HOME_TITLE}}">
+<meta name="twitter:description" content="{{HOME_DESC}}">
+<meta name="twitter:image" content="https://www.greencastlelife.com/og-image-1200x630.jpg">
+
+<!-- Icons and manifest sit beside this page (the site root at launch) -->
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+
+<link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-latin-300-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/geist-latin-300-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/keyframe-a-arrival.webp" imagesrcset="assets/img/keyframe-a-arrival-1280.webp 1280w, assets/img/keyframe-a-arrival.webp 2400w" imagesizes="100vw" media="(min-width: 901px), (orientation: landscape)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/mobile/keyframe-a-arrival-9x16.webp" media="(max-width: 900px) and (orientation: portrait)" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Greencastle Life",
+  "legalName": "Greencastle Life LLC",
+  "description": "A private lifestyle concierge membership based in Miami. Curated access to beauty, wellness, longevity, travel and extraordinary experiences, arranged by a personal concierge and delivered by vetted partner providers.",
+  "url": "https://www.greencastlelife.com/",
+  "image": "https://www.greencastlelife.com/og-image-1200x630.jpg",
+  "address": { "@type": "PostalAddress", "addressLocality": "Miami", "addressRegion": "FL", "addressCountry": "US" },
+  "areaServed": { "@type": "City", "name": "Miami" },
+  "openingHours": "By appointment"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-skip>Skip to content</a>
+<div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+<!-- Preloader: first visit per session only -->
+<div class="pre" id="pre" aria-hidden="true">
+  <div class="pre-door pre-door--l"></div>
+  <div class="pre-door pre-door--r"></div>
+  <div class="pre-logo mark-draw"><!--@svg:stacked-gold--></div>
+</div>
+<script>
+  (function () {
+    var seen = false;
+    try { seen = sessionStorage.getItem('gcl-pre') === '1'; } catch (e) { seen = false; }
+    var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (rm) document.documentElement.classList.add('rm');
+    /* the door preloader belongs to the front door: someone landing directly on an inner page goes straight in */
+    var h = (location.hash || '').replace(/^#\/?/, '');
+    var front = !h || h === 'home' || h === 'begin';
+    if (!seen && !rm && front) document.getElementById('pre').classList.add('is-on');
+  })();
+</script>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="hdr-logo" href="#home" aria-label="Greencastle Life, home">
+      <img class="lg-gold" src="assets/logo/logo-horizontal-gold-on-forest-transparent.svg" alt="" width="240" height="55">
+      <img class="lg-forest" src="assets/logo/logo-horizontal-forest-on-cream-transparent.svg" alt="" width="240" height="55">
+    </a>
+    <nav class="hdr-nav" aria-label="Primary">
+      <a href="#home" data-goto="worlds">Worlds</a>
+      <a href="#services">Services</a>
+      <a class="hdr-zeal" href="#zeal" data-track="membership_click" aria-label="ZEAL membership">ZEAL</a>
+      <a href="#companies-and-hotels">Companies &amp; Hotels</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="hdr-end">
+      <a class="hdr-login" data-portal data-track="member_login_click" href="#begin">Member login</a>
+      <a class="btn btn--sm" href="#begin" data-mag><span>Begin</span><!--@arr--></a>
+      <button class="hdr-menu" type="button" id="menuBtn" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><span aria-hidden="true">Menu</span><i aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" data-tone="dark" data-surface="deep" data-lenis-prevent>
+  <div class="menu-top">
+    <a href="#home" aria-label="Greencastle Life, home"><img src="assets/logo/logo-horizontal-gold-on-forest-transparent.svg" alt="" width="240" height="55"></a>
+    <button class="hdr-menu" type="button" id="menuClose" aria-label="Close menu"><span aria-hidden="true">Close</span><i aria-hidden="true"></i></button>
+  </div>
+  <div class="menu-body">
+    <nav aria-label="Menu">
+      <ul class="menu-list">
+        <li><a href="#home" data-goto="worlds" data-preview="keyframe-d-arches"><span class="ln"><span class="ln-i" style="--i:0">The six <em>worlds</em></span></span></a>
+          <div class="menu-sub" data-m>
+            <a href="#worlds-beauty" data-preview="world-beauty">Beauty</a>
+            <a href="#worlds-wellness" data-preview="world-wellness">Wellness</a>
+            <a href="#worlds-longevity" data-preview="world-longevity">Longevity</a>
+            <a href="#worlds-travel" data-preview="world-travel">Travel</a>
+            <a href="#worlds-sustainability" data-preview="world-sustainability">Sustainability</a>
+            <a href="#worlds-lifestyle" data-preview="world-lifestyle">Curated lifestyle</a>
+          </div>
+        </li>
+        <li><a href="#services" data-preview="onlocation-home"><span class="ln"><span class="ln-i" style="--i:1">Services</span></span></a></li>
+        <li><a href="#zeal" data-track="membership_click" data-preview="keyframe-e-membership-arch"><span class="ln"><span class="ln-i" style="--i:2">ZEAL membership</span></span></a></li>
+        <li><a href="#companies-and-hotels" data-preview="corporate-hotel"><span class="ln"><span class="ln-i" style="--i:3">Companies &amp; Hotels</span></span></a></li>
+        <li><a href="#about" data-preview="keyframe-c-courtyard"><span class="ln"><span class="ln-i" style="--i:4">About</span></span></a></li>
+        <li><a href="#contact" data-preview="keyframe-c-courtyard"><span class="ln"><span class="ln-i" style="--i:5">Contact</span></span></a></li>
+      </ul>
+    </nav>
+    <div class="menu-foot" data-m>
+      <a class="btn" href="#begin"><span>Begin</span><!--@arr--></a>
+      <a class="tlink" data-portal data-track="member_login_click" href="#begin">Member login</a>
+    </div>
+  </div>
+  <div class="menu-media" aria-hidden="true">
+    <img src="assets/img/keyframe-a-arrival.webp" alt="" class="on" data-default loading="lazy" decoding="async">
+  </div>
+</div>
+
+<main id="main" tabindex="-1"><div id="app"></div></main>
+
+<footer class="sec foot" id="foot" data-tone="dark" data-surface="deep">
+  <div class="sec-in wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="foot-logo mark-draw" href="#home" aria-label="Greencastle Life, home" data-r="none"><!--@svg:stacked-gold--></a>
+        <p class="foot-tag" data-r data-copy="footer.tagline"></p>
+      </div>
+      <div class="foot-cols">
+        <form class="news" id="news" novalidate>
+          <label class="label" for="newsEmail" data-copy="footer.newsLabel"></label>
+          <div class="news-field">
+            <input type="email" id="newsEmail" name="email" autocomplete="email" inputmode="email" required aria-describedby="newsMsg">
+            <button type="submit" aria-label="Subscribe"><!--@arr--></button>
+          </div>
+          <p class="news-msg" id="newsMsg" role="status" aria-live="polite"></p>
+        </form>
+        <nav class="foot-col" aria-label="Footer">
+          <p class="label">The estate</p>
+          <a href="#home" data-goto="worlds">The six worlds</a>
+          <a href="#services">Services</a>
+          <a href="#zeal" data-track="membership_click">ZEAL membership</a>
+          <a href="#companies-and-hotels">Companies &amp; Hotels</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="foot-col">
+          <p class="label">Members</p>
+          <a href="#begin">Begin</a>
+          <a data-portal data-track="member_login_click" href="#begin">Member login</a>
+          <a href="tel:{{TEL}}">{{PHONE}}</a>
+          <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>
+          <span id="social"></span>
+          <p style="margin-top:10px;color:rgba(245,243,235,.8)" data-copy="footer.location"></p>
+        </div>
+      </div>
+    </div>
+    <hr class="rule" data-r>
+    <div class="foot-base">
+      <div><span data-copy="footer.legal"></span><span data-copy="footer.illustrative"></span></div>
+      <div><a href="#privacy">Privacy</a><a href="#terms">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<div class="fab" id="fab">
+  <div class="pill" id="pill"><a class="btn" href="#begin" data-mag><span>Begin</span><!--@arr--></a></div>
+  <button class="prog" id="prog" type="button" aria-label="Back to top"><span class="prog-fill" id="progFill"></span></button>
+</div>
+
+<div class="ink" id="intake" role="dialog" aria-modal="true" aria-label="Begin: your introduction" data-lenis-prevent></div>
+
+<div class="veil" id="veil" aria-hidden="true"></div>
+<div class="svc-peek" id="peek" aria-hidden="true"><img src="assets/thumb/world-beauty.webp" alt=""></div>
+<div class="cursor" id="cursor" aria-hidden="true"><div class="cursor-ring"><span class="cursor-label"></span></div></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="sr-only" id="live" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div style="padding:120px 24px;max-width:640px;margin:auto;font-family:Georgia,serif">
+    <h1>Greencastle Life</h1>
+    <p>A private lifestyle concierge membership in Miami. Beauty, wellness, longevity, travel and extraordinary experiences, arranged around you. Please enable JavaScript to enter the site.</p>
+  </div>
+</noscript>
+
+<!-- The logo files, inlined untouched for animation (strokes .mk-arch then .mk-door) -->
+<template id="svg-mark"><!--@svg:mark--></template>
+<template id="svg-stacked-gold"><!--@svg:stacked-gold--></template>
+<template id="svg-arr"><!--@arr--></template>
+
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/content.js"></script>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/intake.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>

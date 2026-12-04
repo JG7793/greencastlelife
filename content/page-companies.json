@@ -1,0 +1,122 @@
+{
+  "title": "Companies & Hotels | Greencastle Life",
+  "desc": "Corporate memberships from Greencastle Life: concierge services for teams and their families, and on-site services for hotel guests in Miami.",
+  "hero": {
+    "label": [
+      "01",
+      "Companies & Hotels"
+    ],
+    "h": [
+      "For the people",
+      "you look *after*."
+    ],
+    "p": "One corporate membership. Your team, or your guests, cared for the way members are."
+  },
+  "company": {
+    "label": [
+      "02",
+      "For companies"
+    ],
+    "h": [
+      "A benefit people",
+      "actually *use*."
+    ],
+    "p": [
+      "A Greencastle corporate membership gives your team a personal concierge and member rates across every world.",
+      "Eligible family members can be included, so the benefit reaches home as well as the office."
+    ],
+    "points": [
+      "A concierge for your team",
+      "Member rates across every world",
+      "Eligible family members included",
+      "Services at the office, at home or on the road"
+    ],
+    "programs": [
+      "Employee wellness programs",
+      "Executive perks and client gifting"
+    ],
+    "programsLabel": "Corporate programs",
+    "cta": "Begin as a company"
+  },
+  "hotel": {
+    "label": [
+      "03",
+      "For hotels"
+    ],
+    "h": [
+      "Your guests,",
+      "our *house*."
+    ],
+    "p": [
+      "Through a corporate membership, your guests can use Greencastle services on site: a manicure in the suite, a massage before dinner, a table that was fully booked.",
+      "Our concierge works alongside yours. Your guests simply see it done."
+    ],
+    "points": [
+      "Services delivered in suite or on property",
+      "Vetted partner providers",
+      "Arranged alongside your own concierge",
+      "A calm, discreet presence"
+    ],
+    "cta": "Begin as a hotel"
+  },
+  "onsite": {
+    "label": [
+      "04",
+      "On site"
+    ],
+    "h": [
+      "A day, taken",
+      "*care of*."
+    ],
+    "p": "Most corporate memberships begin with a single day. We bring the people, the set-up and the calm. You bring your team, or your guests.",
+    "list": [
+      {
+        "title": "A wellness morning",
+        "text": "Movement, massage and a table of fresh things, set up on your terrace or in a quiet room before the working day."
+      },
+      {
+        "title": "A hospitality suite",
+        "text": "Hair, makeup and grooming ahead of an event, a launch or a wedding weekend, in suite and on schedule."
+      },
+      {
+        "title": "A standing day",
+        "text": "The same practitioners, on the same day each month, so your people can simply plan around it."
+      },
+      {
+        "title": "A welcome for guests",
+        "text": "An in-suite treatment or a table secured for arriving guests, arranged alongside your own concierge."
+      }
+    ]
+  },
+  "how": {
+    "label": [
+      "05",
+      "How it works"
+    ],
+    "h": [
+      "Simple to",
+      "*start*."
+    ],
+    "steps": [
+      {
+        "title": "Tell us about your people",
+        "text": "A short introduction: who you are, and who the membership is for."
+      },
+      {
+        "title": "We shape the membership",
+        "text": "Your concierge proposes the right arrangement for your team or property, personally."
+      },
+      {
+        "title": "Your people simply ask",
+        "text": "Members and guests reach the concierge directly. We arrange the rest."
+      }
+    ]
+  },
+  "next": {
+    "label": "About",
+    "h": [
+      "Living well,",
+      "made *effortless*."
+    ]
+  }
+}

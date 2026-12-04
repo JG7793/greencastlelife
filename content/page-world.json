@@ -1,0 +1,26 @@
+{
+  "label": "World",
+  "introLabel": "The room",
+  "servicesLabel": "Signature services",
+  "servicesH": [
+    "A few things",
+    "we do *often*."
+  ],
+  "fullMenu": "See the full menu",
+  "onLocH": [
+    "Available at home,",
+    "hotel or *office*."
+  ],
+  "onLocP": "Most services in this world can come to you. Your concierge will confirm what is possible where you are.",
+  "beginH": [
+    "Begin with",
+    "*{world}*."
+  ],
+  "beginP": "Open your introduction with this world already chosen.",
+  "principlesLabel": "How we choose",
+  "principlesH": [
+    "Four quiet",
+    "*commitments*."
+  ],
+  "draft": "Draft for Joy to confirm"
+}

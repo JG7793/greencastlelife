@@ -1,0 +1,130 @@
+{
+  "worlds": [
+    {
+      "id": "beauty",
+      "name": "Beauty",
+      "num": "01",
+      "title": [
+        "Beauty,",
+        "at your *door*."
+      ],
+      "promise": "Nails, hair, brows, lashes and makeup, by artists we trust.",
+      "intro": [
+        "The best hands in Miami are rarely the easiest to reach. Your concierge knows who they are, and when they are free.",
+        "A standing manicure every other Thursday. A colorist before a trip. A makeup artist in your suite at six. You ask once. We keep it going."
+      ],
+      "moment": "The same artist, the same standard, wherever the *day* takes you.",
+      "chips": [
+        "Nails",
+        "Hair",
+        "Brows and lashes",
+        "Makeup",
+        "Men’s grooming"
+      ],
+      "alt": "A woman with an immaculate neutral manicure resting against a sunlit plaster wall by the water"
+    },
+    {
+      "id": "wellness",
+      "name": "Wellness",
+      "num": "02",
+      "title": [
+        "Wellness,",
+        "without the *rush*."
+      ],
+      "promise": "Skin, body, movement and mind. Time that is entirely yours.",
+      "intro": [
+        "An hour that is properly yours is hard to protect. We protect it for you.",
+        "Facials, massage, private Pilates, a quiet session of breathwork. Booked around your week, with practitioners who remember how you like things."
+      ],
+      "moment": "Slow is something you can *schedule*.",
+      "chips": [
+        "Facials",
+        "Massage and body",
+        "Fitness",
+        "Mindfulness"
+      ],
+      "alt": "A linen-draped treatment table in an open-air pavilion beside a reflecting pool"
+    },
+    {
+      "id": "longevity",
+      "name": "Longevity",
+      "num": "03",
+      "title": [
+        "Longevity,",
+        "well *arranged*."
+      ],
+      "promise": "Health, recovery and aesthetics, arranged through our partner providers.",
+      "intro": [
+        "Miami has remarkable clinics and practitioners. Knowing which one, and getting the appointment, is the difficult part.",
+        "Your concierge makes the introduction and handles the calendar. Everything in this world is arranged through our partner providers, and every conversation about your care stays between you and them."
+      ],
+      "moment": "We open the door. Your provider takes it from *there*.",
+      "chips": [
+        "Recovery and longevity programs",
+        "Aesthetics"
+      ],
+      "alt": "A dark stone plunge pool and a glowing cedar sauna at dawn, surrounded by palms"
+    },
+    {
+      "id": "travel",
+      "name": "Travel",
+      "num": "04",
+      "title": [
+        "Travel,",
+        "already *handled*."
+      ],
+      "promise": "Jets, yachts, villas and tables. Tell us where. We take it from there.",
+      "intro": [
+        "The trips people remember are the ones where nothing needed fixing.",
+        "Tell your concierge where you would like to be, and roughly when. We come back with the route, the room and the table, and someone to call while you are away."
+      ],
+      "moment": "You choose the horizon. We take care of the *way*.",
+      "chips": [
+        "Private travel",
+        "Villas and yachts",
+        "Experiences abroad"
+      ],
+      "alt": "The bow of a classic wooden yacht anchored off a private cay at sunset"
+    },
+    {
+      "id": "sustainability",
+      "name": "Sustainability",
+      "num": "05",
+      "title": [
+        "Sustainability,",
+        "practiced *quietly*."
+      ],
+      "promise": "Partners, places and materials, chosen with care.",
+      "intro": [
+        "Living well should not cost the place we live in.",
+        "This world is less a list of services than a way of choosing. It runs through every other room in the house."
+      ],
+      "moment": "Care is not a category. It is how we *choose*.",
+      "chips": [
+        "Conscious choices across every service"
+      ],
+      "alt": "A kitchen garden of herbs and citrus under a slatted timber pergola in morning light"
+    },
+    {
+      "id": "lifestyle",
+      "name": "Curated lifestyle",
+      "num": "06",
+      "title": [
+        "Lifestyle,",
+        "thoughtfully *curated*."
+      ],
+      "promise": "Private dining, celebrations and the everyday, taken care of.",
+      "intro": [
+        "Some evenings deserve a long table under the trees. Most days simply need to run well.",
+        "A chef on Friday. A stylist before the gala. A gift that arrives on the day. Your concierge keeps the details, so you can keep the time."
+      ],
+      "moment": "The table is set. All that is missing is *you*.",
+      "chips": [
+        "Private dining",
+        "Events and celebrations",
+        "Everyday concierge"
+      ],
+      "alt": "A long lantern-lit dinner table set beside a reflecting pool at dusk"
+    }
+  ]
+}

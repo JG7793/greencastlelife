@@ -1,0 +1,148 @@
+{
+  "title": "ZEAL | A private membership by Greencastle Life",
+  "desc": "ZEAL is a private membership by Greencastle Life. Beauty, wellbeing and journeys worth making, thoughtfully arranged around you.",
+  "by": "A private membership by Greencastle Life",
+  "hero": {
+    "h": [
+      "Living life",
+      "with *zeal*."
+    ],
+    "p": "Beauty, wellbeing and journeys worth making, thoughtfully arranged around you.",
+    "levels": "See the levels"
+  },
+  "member": {
+    "label": "The member",
+    "h": [
+      "A full life.",
+      "Very little spare *time*."
+    ],
+    "p": "For discerning professionals, founders and households who want personal attention and a trusted point of contact.",
+    "note": "Starting with relationships in Miami, and journeys beyond."
+  },
+  "world": {
+    "label": "The world of ZEAL",
+    "h": [
+      "Four ways to",
+      "live *well*."
+    ],
+    "list": [
+      {
+        "title": "Beauty",
+        "text": "Personal beauty planning and curated appointments.",
+        "extra3": "worlds-beauty",
+        "extra4": "beauty"
+      },
+      {
+        "title": "Wellness & fitness",
+        "text": "Wellbeing routines and access to qualified providers.",
+        "extra3": "worlds-wellness",
+        "extra4": "wellness"
+      },
+      {
+        "title": "Travel",
+        "text": "Tailored itineraries, stays and thoughtful details.",
+        "extra3": "worlds-travel",
+        "extra4": "travel"
+      },
+      {
+        "title": "Experiences",
+        "text": "Private dining, cultural moments and celebrations.",
+        "extra3": "worlds-lifestyle",
+        "extra4": "lifestyle"
+      }
+    ]
+  },
+  "moments": [
+    {
+      "label": "Your rhythm",
+      "h": [
+        "Your rhythm,",
+        "beautifully *considered*."
+      ],
+      "lines": [
+        "An appointment before an occasion.",
+        "A wellbeing routine that fits.",
+        "A little more time for yourself."
+      ],
+      "world": "beauty"
+    },
+    {
+      "label": "Moments",
+      "h": [
+        "Moments",
+        "worth *keeping*."
+      ],
+      "lines": [
+        "A villa gathering.",
+        "A table set just for you.",
+        "A journey shaped by what you love."
+      ],
+      "world": "lifestyle"
+    }
+  ],
+  "journey": {
+    "label": "The member journey",
+    "h": [
+      "From invitation",
+      "to *ease*."
+    ]
+  },
+  "standard": {
+    "label": "The partner standard",
+    "h": [
+      "Held to a",
+      "higher *standard*."
+    ],
+    "list": [
+      {
+        "title": "Personal attention",
+        "text": "Clear communication and reliable service."
+      },
+      {
+        "title": "Quality & discretion",
+        "text": "Thoughtful delivery and respect for member privacy."
+      },
+      {
+        "title": "Responsible choices",
+        "text": "Considered sourcing and care for people and place."
+      }
+    ]
+  },
+  "partner": {
+    "label": "The partnership invitation",
+    "h": [
+      "Build meaningful member",
+      "experiences with *ZEAL*."
+    ],
+    "list": [
+      "Beauty and wellness providers",
+      "Boutique hospitality and travel",
+      "Fitness and cultural experiences"
+    ],
+    "p": "Explore a limited pilot with a clear offer, agreed service standards and measured feedback.",
+    "cta": "Start a partnership conversation"
+  },
+  "founder": {
+    "label": "Founder & curator"
+  },
+  "faqLabel": "Questions",
+  "faqH": [
+    "Before you",
+    "*ask*."
+  ],
+  "cta": {
+    "h": [
+      "Request a private",
+      "*introduction*."
+    ],
+    "p": "Share your interests and the level of support you would like. Your concierge will be in touch personally."
+  },
+  "next": {
+    "label": "Services",
+    "h": [
+      "Everything we",
+      "*arrange*."
+    ],
+    "cta": "See the menu"
+  }
+}

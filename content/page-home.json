@@ -1,0 +1,129 @@
+{
+  "title": "Greencastle Life | Private lifestyle concierge membership, Miami",
+  "desc": "A private lifestyle concierge membership in Miami. Beauty, wellness, longevity, travel and extraordinary experiences, arranged around you by one personal concierge.",
+  "hero": {
+    "label": [
+      "01",
+      "The arrival"
+    ],
+    "h": [
+      "Step *inside*."
+    ],
+    "sub": "Beauty, wellness, longevity and travel, arranged around you, in Miami and wherever you are.",
+    "cta2": "See the six worlds",
+    "cta3": "ZEAL membership",
+    "cue": "Scroll to enter",
+    "skip": "Skip intro"
+  },
+  "welcome": {
+    "label": [
+      "02",
+      "Welcome in"
+    ],
+    "h": [
+      "Welcome *in*."
+    ],
+    "line": "A private membership for living well.",
+    "tags": [
+      "One concierge",
+      "Six worlds",
+      "Miami and beyond"
+    ]
+  },
+  "rooms": {
+    "hint": "Choose a door to step inside",
+    "hintTouch": "Tap a door to step inside"
+  },
+  "worlds": {
+    "label": [
+      "03",
+      "Six worlds"
+    ],
+    "h": [
+      "Six rooms,",
+      "one *door*."
+    ]
+  },
+  "arranged": {
+    "label": [
+      "04",
+      "Arranged around you"
+    ],
+    "h": [
+      "Wherever you are,",
+      "we *arrive*."
+    ],
+    "lead": "Most of what we arrange comes to you. Home, hotel, office, or somewhere on the water.",
+    "steps": [
+      {
+        "title": "Tell us how you live",
+        "text": "A two-minute introduction. What you love, where you are, how often you would like us."
+      },
+      {
+        "title": "Your concierge arranges everything",
+        "text": "One person learns your preferences and books each service with partners we have vetted."
+      },
+      {
+        "title": "You simply arrive",
+        "text": "Or we do. The right people, in the right place, at the time you chose."
+      }
+    ],
+    "places": [
+      "At home",
+      "At your hotel",
+      "On the water",
+      "In the garden"
+    ],
+    "note": "Eligible members can have services brought to them. Packages are encouraged: a morning of beauty, a week of wellness, a whole weekend away."
+  },
+  "membership": {
+    "label": [
+      "05",
+      "ZEAL membership"
+    ],
+    "kicker": "ZEAL — A private membership by Greencastle Life",
+    "enter": "Enter ZEAL",
+    "h": [
+      "A membership",
+      "that *knows* you."
+    ],
+    "benefits": [
+      {
+        "title": "A personal concierge",
+        "text": "One person for everything, who remembers how you like it done."
+      },
+      {
+        "title": "Member rates across every world",
+        "text": "Preferred pricing with every partner we work with."
+      },
+      {
+        "title": "Private experiences and events",
+        "text": "Evenings, tables and journeys kept for members and their guests."
+      }
+    ],
+    "note": "Membership levels are set out inside ZEAL. Dues are shared personally."
+  },
+  "companies": {
+    "label": [
+      "06",
+      "Companies & Hotels"
+    ],
+    "h": [
+      "For teams and guests",
+      "who expect *more*."
+    ],
+    "p": "Corporate memberships bring Greencastle to your people, and let hotel partners offer our services to their guests, on site.",
+    "link": "For companies and hotels"
+  },
+  "begin": {
+    "label": [
+      "08",
+      "Begin"
+    ],
+    "h": [
+      "Tell us how",
+      "you *live*."
+    ],
+    "p": "It takes about two minutes. Your concierge takes it from there."
+  }
+}

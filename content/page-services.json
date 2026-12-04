@@ -1,0 +1,29 @@
+{
+  "title": "Services | Greencastle Life",
+  "desc": "The Greencastle Life launch menu: beauty, wellness, longevity, travel and lifestyle services, arranged by your concierge at member pricing.",
+  "label": [
+    "01",
+    "The menu"
+  ],
+  "h": [
+    "Everything we",
+    "*arrange*."
+  ],
+  "lead": "The launch menu, room by room. If you do not see it here, ask. Your concierge may well be able to arrange it.",
+  "search": "Search services",
+  "all": "All worlds",
+  "empty": [
+    "Nothing here by that name.",
+    "Clear the search, or ask your concierge. Much of what we arrange is not on any list."
+  ],
+  "clear": "Clear filters",
+  "note": "Longevity and aesthetic services are arranged through our partner providers. Travel is arranged by request.",
+  "next": {
+    "label": "ZEAL membership",
+    "h": [
+      "One door,",
+      "many *rooms*."
+    ],
+    "cta": "Enter ZEAL"
+  }
+}

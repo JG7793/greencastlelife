@@ -1,0 +1,12 @@
+node_modules/
+dist/
+test/
+new/
+tools/v4/
+tools/apply_*.py
+*.zip
+/*.mp4
+/*.jpg
+site/index.html
+site/js/content.js
+.DS_Store

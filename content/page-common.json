@@ -1,0 +1,20 @@
+{
+  "begin": "Begin",
+  "invite": "Request an invitation",
+  "memberPricing": "Member pricing",
+  "atHome": "At home or hotel",
+  "enter": "Enter",
+  "next": "Next",
+  "skip": "Skip to content",
+  "nav": {
+    "worlds": "Worlds",
+    "services": "Services",
+    "membership": "ZEAL",
+    "companies": "Companies & Hotels",
+    "about": "About",
+    "login": "Member login",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "preview": "Preview mode. Nothing has been sent."
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Contact | Greencastle Life",
+  "desc": "Speak with Greencastle Life, a private lifestyle concierge membership in Miami Shores, Florida. Call, write, or begin an introduction.",
+  "hero": {
+    "label": [
+      "01",
+      "Contact"
+    ],
+    "h": [
+      "Speak with",
+      "your *concierge*."
+    ],
+    "p": "Call or write, and a person will answer. If you would rather we come to you, begin an introduction and we will be in touch."
+  },
+  "ways": [
+    {
+      "title": "Call",
+      "text": "Call or text. A person will answer."
+    },
+    {
+      "title": "Write",
+      "text": "For introductions, partnerships and press"
+    },
+    {
+      "title": "Visit",
+      "text": "Private meetings by appointment"
+    }
+  ],
+  "begin": {
+    "label": [
+      "02",
+      "Begin"
+    ],
+    "h": [
+      "Prefer that we",
+      "*call you*?"
+    ],
+    "p": "Tell us a little about what you would like, and your concierge will reach out.",
+    "cta": "Begin an introduction"
+  }
+}
