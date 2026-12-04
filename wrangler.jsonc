@@ -1,0 +1,6 @@
+{
+  // Cloudflare: serves the built site in dist/ as static files.
+  "name": "greencastlelife1",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" }
+}

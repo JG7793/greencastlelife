@@ -6,10 +6,10 @@ All headlines, paragraphs, buttons and contact details live in `content/`. They 
 In headlines, the accented word goes between asterisks: `Welcome *in*.`
 
 ## Publishing
-Cloudflare Pages builds the site from this repository on every change.
+Cloudflare builds the site from this repository on every change (settings in `wrangler.jsonc`).
 
-- Build command: `npm run build`
-- Build output directory: `dist`
+- Build command: `npm ci && npm run build`
+- Deploy command: `npx wrangler deploy`
 
 ## Structure
 - `content/` editable copy (JSON), described for the editor by `.pages.yml`
