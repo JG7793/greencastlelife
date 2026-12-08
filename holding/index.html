@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greencastle Life | Opening soon</title>
+<meta name="description" content="Greencastle Life, a private lifestyle concierge membership in Miami Shores, Florida.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<style>
+  @font-face { font-family: "Cormorant Garamond"; font-weight: 300; font-display: swap; src: url(fonts/cormorant-garamond-latin-300-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Geist"; font-weight: 400; font-display: swap; src: url(fonts/geist-latin-400-normal.woff2) format("woff2"); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    background: radial-gradient(120% 90% at 50% 0%, #1F3329 0%, #17271F 55%, #101C17 100%);
+    color: #F5F3EB; font-family: "Geist", system-ui, sans-serif;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    padding: 48px 24px; -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 560px; display: flex; flex-direction: column; align-items: center; gap: 36px; animation: in 1.6s cubic-bezier(.2,.7,.2,1) both; }
+  .logo { width: min(220px, 56vw); height: auto; }
+  .rule { width: 56px; height: 1px; background: #B49A61; opacity: .7; }
+  h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 300; font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.1; letter-spacing: .01em; }
+  p { color: rgba(245, 243, 235, .78); font-size: 1rem; line-height: 1.7; max-width: 30em; }
+  .contact { display: flex; flex-direction: column; gap: 10px; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; }
+  .contact a { color: #C8BD9F; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .5s; padding-bottom: 2px; }
+  .contact a:hover, .contact a:focus-visible { border-color: #C8BD9F; }
+  .place { color: rgba(245, 243, 235, .6); }
+  @keyframes in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { main { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="logo.svg" alt="Greencastle Life">
+  <div class="rule" aria-hidden="true"></div>
+  <h1>Opening soon.</h1>
+  <p>A private lifestyle concierge membership. Our new home is being prepared, and the doors open shortly.</p>
+  <div class="contact">
+    <a href="tel:+13059074477">(305) 907-4477</a>
+    <a href="mailto:greencastle.life@gmail.com">greencastle.life@gmail.com</a>
+    <span class="place">Miami Shores, FL</span>
+  </div>
+</main>
+</body>
+</html>
