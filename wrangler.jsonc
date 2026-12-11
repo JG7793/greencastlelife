@@ -1,7 +1,7 @@
 {
-  // Cloudflare: serves static files. While paused, "./holding" (the opening-soon page) is served.
-  // To restore the full site, set the directory back to "./dist".
+  // Cloudflare: serves the built site in dist/ as static files.
+  // To pause the site, set the directory to "./holding" (the opening-soon page).
   "name": "greencastlelife",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./holding" }
+  "assets": { "directory": "./dist" }
 }
