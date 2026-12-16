@@ -408,6 +408,447 @@
       principlesH: ['Four quiet', '*commitments*.'],
       draft: 'Draft for Joy to confirm'
     },
+    /* Signature experiences: Greencastle's own service collection. Edited in the site editor (content/page-signature.json). */
+    signature: {
+      "enabled": true,
+      "showPrices": false,
+      "title": "Signature Experiences | Greencastle Life",
+      "desc": "The Greencastle Life signature collection: scalp, hair, skin and longevity rituals and private experiences, composed by your concierge in Miami.",
+      "label": [
+        "01",
+        "The private atelier"
+      ],
+      "h": [
+        "Signature",
+        "*experiences*."
+      ],
+      "lead": "Distinctive, personalized beauty rituals and curated wellness journeys. Thoughtfully considered, consciously delivered, unmistakably Greencastle.",
+      "jump": "Jump to an atelier",
+      "statusNow": "By request",
+      "statusSoon": "Coming soon",
+      "ctaNow": "Request this experience",
+      "ctaSoon": "Ask about this experience",
+      "rateNote": "Rate shared by your concierge",
+      "from": "From",
+      "finishingNote": "Added to a signature experience, chosen to complement it.",
+      "note": "Signature experiences are arranged by request and delivered by licensed partner professionals. They are cosmetic and well-being services, not medical treatment.",
+      "teaser": {
+        "label": "Signature experiences",
+        "h": [
+          "The private",
+          "*atelier*."
+        ],
+        "p": "Our own collection of scalp, hair, skin and longevity rituals, composed start to finish by Greencastle.",
+        "cta": "See the collection"
+      },
+      "world": {
+        "label": "Signature experiences",
+        "h": [
+          "Our own",
+          "*rituals*."
+        ],
+        "cta": "See the full collection"
+      },
+      "begin": {
+        "h": [
+          "Tell us what",
+          "you have in *mind*."
+        ],
+        "p": "Your concierge will compose the experience around you and confirm every detail personally."
+      },
+      "ateliers": [
+        {
+          "id": "crown",
+          "name": "The Crown Atelier",
+          "world": "beauty",
+          "line": "Scalp portraits, head spa and botanical renewal."
+        },
+        {
+          "id": "hair",
+          "name": "The Hair Atelier",
+          "world": "beauty",
+          "line": "Bespoke cutting, color and finishing."
+        },
+        {
+          "id": "skin",
+          "name": "The Skin Atelier",
+          "world": "wellness",
+          "line": "Consultation, facials and advanced hydration."
+        },
+        {
+          "id": "longevity",
+          "name": "The Longevity Atelier",
+          "world": "longevity",
+          "line": "Sleep, vitality and well-being, thoughtfully planned."
+        },
+        {
+          "id": "private",
+          "name": "Private Experiences",
+          "world": "",
+          "line": "Composed journeys, at the atelier or in residence."
+        },
+        {
+          "id": "finishing",
+          "name": "Finishing Touches",
+          "world": "",
+          "line": "Considered additions to a signature experience."
+        }
+      ],
+      "services": [
+        {
+          "name": "Crown Atlas",
+          "sub": "The Personal Scalp Portrait",
+          "atelier": "crown",
+          "text": "A private, magnified examination of hair and scalp, combined with a thoughtful consultation around texture, hydration, styling habits and seasonal concerns. Each guest departs with a personalized cosmetic scalp-care ritual.",
+          "duration": "30 min",
+          "price": 75,
+          "priceFrom": false,
+          "comingSoon": false,
+          "show": true
+        },
+        {
+          "name": "The Root Ceremony",
+          "sub": "Botanical Scalp Renewal",
+          "atelier": "crown",
+          "text": "An unhurried head-spa ceremony of individualized cleansing, gentle exfoliation, botanical concentrates, warm-water rituals and intentional scalp massage. Designed to leave the scalp refreshed and the hair softly replenished.",
+          "duration": "75 min",
+          "price": 225,
+          "priceFrom": false,
+          "comingSoon": false,
+          "show": true
+        },
+        {
+          "name": "Serein",
+          "sub": "The Botanical Head Spa",
+          "atelier": "crown",
+          "text": "An immersive sanctuary of steam, sensory botanicals, slow scalp massage, nourishing hair masks and an exquisite finish. The experience begins with a personalized aromatic selection and concludes with a moment of stillness.",
+          "duration": "105 min",
+          "price": 345,
+          "priceFrom": false,
+          "comingSoon": false,
+          "show": true
+        },
+        {
+          "name": "Root Renaissance",
+          "sub": "The Scalp Vitality Ritual",
+          "atelier": "crown",
+          "text": "Personalized care for guests concerned by changes in the appearance of hair fullness or scalp comfort: visual mapping, gentle cleansing, appropriate cosmetic scalp formulas and a written home-care plan. Not a medical hair-loss treatment.",
+          "duration": "90 min",
+          "price": 315,
+          "priceFrom": false,
+          "comingSoon": true,
+          "show": true
+        },
+        {
+          "name": "The Luminous Crown",
+          "sub": "Light & Scalp Wellness",
+          "atelier": "crown",
+          "text": "A noninvasive light-based scalp session using a properly selected device, accompanied by cosmetic scalp-care guidance. Any therapeutic hair-regrowth claims must match device clearance and the qualified operator’s scope.",
+          "duration": "35 min",
+          "price": 115,
+          "priceFrom": false,
+          "comingSoon": true,
+          "show": false
+        },
+        {
+          "name": "The Signature Shape",
+          "sub": "Bespoke Hair Design",
+          "atelier": "hair",
+          "text": "A private consultation followed by precision cutting, thoughtful movement and an impeccable finish. Designed around facial features, natural texture and effortless daily wear.",
+          "duration": "75 min",
+          "price": 165,
+          "priceFrom": true,
+          "comingSoon": false,
+          "show": true
+        },
+        {
+          "name": "The Silk Departure",
+          "sub": "Luxury Blowout",
+          "atelier": "hair",
+          "text": "A polished wash-and-style ritual with carefully chosen cleansing, a tailored conditioning veil, sculpted blow-dry and a luminous, touchable finish.",
+          "duration": "50 min",
+          "price": 95,
+          "priceFrom": true,
+          "comingSoon": true,
+          "show": true
+        },
+        {
+          "name": "Living Color",
+          "sub": "Individual Color Atelier",
+          "atelier": "hair",
+          "text": "Custom color selected to complement skin tone, undertones and lifestyle, with dimensional results, gentle maintenance planning and conditioning care.",
+          "duration": "120 min",
+          "price": 245,
+          "priceFrom": true,
+          "comingSoon": true,
+          "show": true
+        },
+        {
+          "name": "Sunlit Contour",
+          "sub": "Dimensional Color",
+          "atelier": "hair",
+          "text": "Individually painted light and shadow for radiant movement and an elegant grow-out. Consultation, application, toner and finish are composed for the guest’s hair and desired upkeep.",
+          "duration": "180–240 min",
+          "price": 450,
+          "priceFrom": true,
+          "comingSoon": true,
+          "show": true
+        },
+        {
+          "name": "Liquid Silk",
+          "sub": "High-Gloss Ritual",
+          "atelier": "hair",
+          "text": "A graceful ceremony of gentle cleansing, smoothing cosmetic care and reflective conditioning, ending with fluid movement and a polished luminous finish.",
+          "duration": "75 min",
+          "price": 195,
+          "priceFrom": false,
+          "comingSoon": false,
+          "show": true
+        },
+        {
+          "name": "The Integrity Ritual",
+          "sub": "Advanced Hair Repair",
+          "atelier": "hair",
+          "text": "Tailored care for hair that feels fragile, heat-stressed or color-treated, featuring professional bond-supporting products, nourishing masks and protective finishing.",
+          "duration": "90 min",
+          "price": 225,
+          "priceFrom": false,
+          "comingSoon": true,
+          "show": true
+        },
+        {
+          "name": "The Length Atelier",
+          "sub": "Bespoke Hair Enhancements",
+          "atelier": "hair",
+          "text": "A discreet consultation for added fullness, dimension or length using appropriate professional hair enhancements, followed by a plan for fitting, wear and maintenance.",
+          "duration": "40 min consultation",
+          "price": 85,
+          "priceFrom": false,
+          "comingSoon": true,
+          "show": true
+        },
+        {
+          "name": "The Skin Portrait",
+          "sub": "Personal Skin Consultation",
+          "atelier": "skin",
+          "text": "An individualized discussion of skin priorities, daily habits, environment and visible concerns; professional imaging may inform a tailored cosmetic care pathway where appropriate.",
+          "duration": "30 min",
+          "price": 75,
+          "priceFrom": false,
+          "comingSoon": false,
+          "show": true
+        },
+        {
+          "name": "First Light",
+          "sub": "Botanical Bespoke Facial",
+          "atelier": "skin",
+          "text": "A beautifully layered facial of gentle cleansing, tailored exfoliation, botanical hydration and slow facial massage, revealing a nourished and quietly luminous complexion.",
+          "duration": "75 min",
+          "price": 245,
+          "priceFrom": false,
+          "comingSoon": false,
+          "show": true
+        },
+        {
+          "name": "The Aquatic Veil",
+          "sub": "Advanced Hydration Infusion",
+          "atelier": "skin",
+          "text": "A technology-led facial combining gentle hydro-exfoliation, compatible topical hydration and carefully chosen finishing serums, tailored to skin suitability.",
+          "duration": "90 min",
+          "price": 345,
+          "priceFrom": false,
+          "comingSoon": false,
+          "show": true
+        },
+        {
+          "name": "Sculptural Stillness",
+          "sub": "Facial Contour Ritual",
+          "atelier": "skin",
+          "text": "An unhurried sequence of skilled facial massage, cooling techniques and optional professional microcurrent for suitable guests, designed to create a refreshed and deeply relaxed appearance.",
+          "duration": "75 min",
+          "price": 275,
+          "priceFrom": false,
+          "comingSoon": true,
+          "show": true
+        },
+        {
+          "name": "Lumina",
+          "sub": "The Light Edit",
+          "atelier": "skin",
+          "text": "A personalized facial preparation, noninvasive LED session and restorative finish, with selection governed by guest suitability and the device’s authorized indications.",
+          "duration": "45 min",
+          "price": 155,
+          "priceFrom": false,
+          "comingSoon": true,
+          "show": false
+        },
+        {
+          "name": "The Vitality Compass",
+          "sub": "Personal Longevity Discovery",
+          "atelier": "longevity",
+          "text": "A private lifestyle consultation exploring restorative sleep, movement, recovery, everyday nourishment and personal wellness priorities. The guest receives a curated nonmedical well-being roadmap.",
+          "duration": "75 min",
+          "price": 235,
+          "priceFrom": false,
+          "comingSoon": true,
+          "show": true
+        },
+        {
+          "name": "Circadian",
+          "sub": "Restorative Sleep Ritual",
+          "atelier": "longevity",
+          "text": "A serene, evening-inspired journey through relaxation, breathwork, gentle botanical aromatics and practical sleep-environment guidance, offered as complementary well-being support.",
+          "duration": "75 min",
+          "price": 225,
+          "priceFrom": false,
+          "comingSoon": true,
+          "show": true
+        },
+        {
+          "name": "The Thermal Balance",
+          "sub": "Heat, Cool & Restore",
+          "atelier": "longevity",
+          "text": "A supervised, comfort-led sequence of warming, optional cooling and quiet recovery, personalized to guest preference and health suitability.",
+          "duration": "90 min",
+          "price": 275,
+          "priceFrom": false,
+          "comingSoon": true,
+          "show": false
+        },
+        {
+          "name": "The Biomarker Navigator",
+          "sub": "Personal Health Intelligence",
+          "atelier": "longevity",
+          "text": "A coordinated appointment through a licensed clinical partner to discuss health priorities and whether appropriate clinical evaluation or laboratory testing is indicated.",
+          "duration": "60 min",
+          "price": 350,
+          "priceFrom": true,
+          "comingSoon": true,
+          "show": false
+        },
+        {
+          "name": "Radiant Years",
+          "sub": "Bespoke Wellness Continuum",
+          "atelier": "longevity",
+          "text": "A six-week concierge-supported journey combining lifestyle planning, restorative beauty experiences and relevant professional referrals, with thoughtful progress reviews and a continuation plan.",
+          "duration": "Six-week program",
+          "price": 1250,
+          "priceFrom": true,
+          "comingSoon": true,
+          "show": true
+        },
+        {
+          "name": "Crown & Canvas",
+          "sub": "The Beauty Renewal",
+          "atelier": "private",
+          "text": "A beautifully orchestrated pairing of scalp renewal, hair conditioning, bespoke skin ritual and polished finishing, arranged around the guest’s mood and desired expression.",
+          "duration": "150 min",
+          "price": 495,
+          "priceFrom": false,
+          "comingSoon": false,
+          "show": true
+        },
+        {
+          "name": "The Whole Self",
+          "sub": "Greencastle Immersion",
+          "atelier": "private",
+          "text": "A private half-day combining beauty, scalp care, restorative bodywork and thoughtful moments of stillness, with a personally composed sequence and botanical refreshments.",
+          "duration": "180 min",
+          "price": 645,
+          "priceFrom": true,
+          "comingSoon": true,
+          "show": true
+        },
+        {
+          "name": "The Private Departure",
+          "sub": "Travel Atelier",
+          "atelier": "private",
+          "text": "A pre-journey or post-travel preparation ritual combining restorative hair care, skin hydration and a bespoke edit of travel-friendly products.",
+          "duration": "120 min",
+          "price": 425,
+          "priceFrom": false,
+          "comingSoon": true,
+          "show": true
+        },
+        {
+          "name": "Atelier in Residence",
+          "sub": "Private Bespoke Service",
+          "atelier": "private",
+          "text": "A discreet professional team brings curated beauty and styling rituals to a residence, private suite, yacht or event, with every detail arranged by concierge.",
+          "duration": "From 180 min",
+          "price": 950,
+          "priceFrom": true,
+          "comingSoon": true,
+          "show": true
+        },
+        {
+          "name": "Oribe First-Class Finishing Ritual",
+          "sub": "",
+          "atelier": "finishing",
+          "text": "A considered addition to a compatible primary Greencastle experience; selected to complement the guest’s treatment rather than add unnecessary steps.",
+          "duration": "15 min",
+          "price": 35,
+          "priceFrom": false,
+          "comingSoon": true,
+          "show": false
+        },
+        {
+          "name": "Targeted Botanical Scalp Concentrate",
+          "sub": "",
+          "atelier": "finishing",
+          "text": "A considered addition to a compatible primary Greencastle experience; selected to complement the guest’s treatment rather than add unnecessary steps.",
+          "duration": "15 min",
+          "price": 45,
+          "priceFrom": false,
+          "comingSoon": true,
+          "show": true
+        },
+        {
+          "name": "Professional LED Enhancement",
+          "sub": "",
+          "atelier": "finishing",
+          "text": "A considered addition to a compatible primary Greencastle experience; selected to complement the guest’s treatment rather than add unnecessary steps.",
+          "duration": "20 min",
+          "price": 65,
+          "priceFrom": false,
+          "comingSoon": true,
+          "show": false
+        },
+        {
+          "name": "Extended Head, Neck & Shoulder Ritual",
+          "sub": "",
+          "atelier": "finishing",
+          "text": "A considered addition to a compatible primary Greencastle experience; selected to complement the guest’s treatment rather than add unnecessary steps.",
+          "duration": "20 min",
+          "price": 65,
+          "priceFrom": false,
+          "comingSoon": true,
+          "show": true
+        },
+        {
+          "name": "Tailored At-Home Beauty Edit",
+          "sub": "",
+          "atelier": "finishing",
+          "text": "A considered addition to a compatible primary Greencastle experience; selected to complement the guest’s treatment rather than add unnecessary steps.",
+          "duration": "20 min",
+          "price": 55,
+          "priceFrom": false,
+          "comingSoon": true,
+          "show": true
+        },
+        {
+          "name": "Curated Travel Beauty Collection",
+          "sub": "",
+          "atelier": "finishing",
+          "text": "A considered addition to a compatible primary Greencastle experience; selected to complement the guest’s treatment rather than add unnecessary steps.",
+          "duration": "Product add-on",
+          "price": 75,
+          "priceFrom": true,
+          "comingSoon": true,
+          "show": true
+        }
+      ]
+    },
     services: {
       title: 'Services | Greencastle Life',
       desc: 'The Greencastle Life launch menu: beauty, wellness, longevity, travel and lifestyle services, arranged by your concierge at member pricing.',
@@ -826,7 +1267,7 @@
   /* Page metadata for routes that are not in COPY above */
   var ROUTE_PATHS = {
     home: '/', services: '/services', membership: '/membership', 'companies-and-hotels': '/companies-and-hotels',
-    about: '/about', begin: '/begin', zeal: '/zeal', 'zeal-invitation': '/zeal/invitation', privacy: '/privacy', terms: '/terms'
+    about: '/about', begin: '/begin', zeal: '/zeal', 'zeal-invitation': '/zeal/invitation', privacy: '/privacy', terms: '/terms', signature: '/signature', contact: '/contact'
   };
   WORLDS.forEach(function (w) { ROUTE_PATHS[w.route] = w.path; });
 

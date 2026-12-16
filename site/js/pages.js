@@ -553,6 +553,7 @@
         '<ul class="principles">' + w.principles.map(function (p, k) { return '<li data-r style="--d:' + (k * 0.06) + 's"><h3>' + esc(p[0]) + '</h3><p>' + esc(p[1]) + '</p></li>'; }).join('') + '</ul></div>');
     }
 
+    var sg = sigWorldSec(w, ('0' + n).slice(-2)); if (sg) { n += 1; out += sg; }
     out += sec({ cls: 'moment', tone: 'dark', surface: 'deep', attrs: 'data-media' }, '<div class="moment-media" aria-hidden="true"><div class="par">' + img(MOMENT[w.id], '', '', '100vw') + '</div><i class="edge edge-t"></i><i class="edge edge-b"></i></div>' +
       '<div class="wrap"><p class="quote hl" data-r>' + inlineEm(w.moment) + '</p></div>');
 
@@ -566,6 +567,65 @@
     return { title: w.name + ' | Greencastle Life', desc: w.promise + ' Arranged by your Greencastle Life concierge in Miami.', path: w.path, html: out };
   }
 
+  /* ============================================== SIGNATURE EXPERIENCES */
+  /* Greencastle's own collection (COPY.signature, edited in the site editor). Hidden entries and a switched-off section render nothing. */
+  var SIG = COPY.signature || {};
+  var sigOn = function () { return !!(SIG.enabled && SIG.services && SIG.services.length); };
+  var sigList = function (atelier) { return SIG.services.filter(function (s) { return s.show !== false && s.atelier === atelier; }); };
+  var sigPrice = function (s) {
+    if (!SIG.showPrices || !(Number(s.price) > 0)) return SIG.rateNote;
+    return (s.priceFrom ? SIG.from + ' ' : '') + '$' + Number(s.price).toLocaleString('en-US');
+  };
+  function sigCard(s, A, i) {
+    var soon = !!s.comingSoon, cta = soon ? SIG.ctaSoon : SIG.ctaNow;
+    return '<li class="sig-card' + (soon ? ' is-soon' : '') + '" data-r style="--d:' + ((i % 3) * 0.08) + 's">' +
+      '<p class="sig-status">' + esc(soon ? SIG.statusSoon : SIG.statusNow) + '</p>' +
+      '<h3>' + esc(s.name) + '</h3>' + (s.sub ? '<p class="sig-sub">' + esc(s.sub) + '</p>' : '') +
+      '<p class="sig-text">' + esc(s.text) + '</p>' +
+      '<p class="sig-meta"><span>' + esc(s.duration) + '</span><span>' + esc(sigPrice(s)) + '</span></p>' +
+      tlink(cta, '#begin', (A.world ? 'data-ctx-world="' + A.world + '" ' : '') + 'data-ctx-service="' + esc(s.name) + '" data-track="service_click" aria-label="' + esc(cta + ': ' + s.name) + '"') + '</li>';
+  }
+  /* the block a world page shows: its own ateliers, available experiences first, three at most */
+  function sigWorldSec(w, num) {
+    if (!sigOn()) return '';
+    var picks = [];
+    SIG.ateliers.forEach(function (A) { if (A.world === w.id) sigList(A.id).forEach(function (s) { picks.push([s, A]); }); });
+    if (!picks.length) return '';
+    picks = picks.filter(function (x) { return !x[0].comingSoon; }).concat(picks.filter(function (x) { return x[0].comingSoon; })).slice(0, 3);
+    return sec({ cls: 'sig-sec', tone: 'dark', surface: 'deep', label: SIG.world.label, attrs: 'data-nopill' },
+      '<div class="wrap stack stack--lg"><div class="stack">' + label([num, SIG.world.label]) + hl(SIG.world.h, 'h2', 'h-sec') + '</div>' +
+      '<ul class="sig-grid">' + picks.map(function (x, i) { return sigCard(x[0], x[1], i); }).join('') + '</ul>' +
+      '<div data-r>' + tlink(SIG.world.cta, '#signature') + '</div></div>');
+  }
+  function signature() {
+    if (!sigOn()) return notFound();
+    var groups = SIG.ateliers.map(function (A) { return [A, sigList(A.id)]; }).filter(function (g) { return g[1].length; });
+    var jump = '<nav class="sig-jump" aria-label="' + esc(SIG.jump) + '" data-r style="--d:.4s">' + groups.map(function (g) {
+      return '<button class="chip" type="button" data-sig-jump="sig-' + g[0].id + '">' + esc(g[0].name) + '</button>'; }).join('') + '</nav>';
+    var html = pageHero({ quiet: true, cls: 'phero--sig', img: IMG.velvet, alt: '', label: SIG.label, h: SIG.h, p: SIG.lead, extra: jump });
+    groups.forEach(function (g, k) {
+      var A = g[0], list = g[1], w = A.world && worldById(A.world), n = ('0' + (k + 2)).slice(-2);
+      var head = '<div class="sig-head"><div class="stack">' + label([n, w ? w.name : SIG.teaser.label]) + '<h2 class="hl h-sec" data-r>' + esc(A.name) + '</h2></div><p class="lead" data-r>' + esc(A.line) + '</p></div>';
+      if (A.id === 'finishing') {
+        html += sec({ cls: 'sig-sec', id: 'sig-' + A.id, tone: 'light', surface: 'stone', label: A.name },
+          '<div class="wrap stack stack--lg">' + head + '<ul class="sig-extras">' + list.map(function (s, i) {
+            return '<li data-r style="--d:' + (i * 0.05) + 's"><h3>' + esc(s.name) + '</h3><span>' + esc(s.duration) + (SIG.showPrices && Number(s.price) > 0 ? ' · ' + esc(sigPrice(s)) : '') + '</span></li>'; }).join('') + '</ul>' +
+          '<p class="note" data-r>' + esc(SIG.finishingNote) + '</p></div>');
+      } else {
+        html += sec({ cls: 'sig-sec', id: 'sig-' + A.id, tone: 'dark', surface: k % 2 ? '' : 'deep', label: A.name, attrs: 'data-nopill' },
+          '<div class="wrap stack stack--lg">' + head + '<ul class="sig-grid">' + list.map(function (s, i) { return sigCard(s, A, i); }).join('') + '</ul></div>');
+      }
+    });
+    html += ctaBand({ h: SIG.begin.h, p: SIG.begin.p, buttons: btn(CM.begin, '#begin', 'btn--lg', 'data-ctx-service="' + esc(SIG.teaser.label) + '"'), note: SIG.note });
+    html += nextPanel({ route: 'services', label: COPY.services.label[1], h: COPY.services.h, img: IMG.b, cta: CM.enter });
+    return { title: SIG.title, desc: SIG.desc, path: '/signature', html: html, init: function (root) {
+      root.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-sig-jump]'), t = b && document.getElementById(b.dataset.sigJump); if (!t) return;
+        G.scroll.to(Math.max(0, G.scroll.topOf(t) - 40), { duration: 0.9, immediate: env.RM });
+      });
+    } };
+  }
+
   /* ============================================================ SERVICES */
   function services() {
     var C = COPY.services, listed = WORLDS.filter(function (w) { return w.list; });
@@ -577,6 +637,7 @@
         }).join('') + '</section>';
     }).join('');
     var html = sec({ cls: 'lhero', tone: 'light' }, '<div class="wrap">' + label(C.label) + hl(C.h, 'h1', 'h-hero') + '<p class="lead" data-r style="--d:.3s">' + C.lead + '</p></div>') +
+      (sigOn() ? sec({ cls: 'sig-teaser', tone: 'light', label: SIG.teaser.label }, '<div class="wrap"><a class="sig-teaser-in" href="#signature" data-tone="dark" data-surface="deep" data-track="signature_click" data-r><div class="stack"><p class="label">' + esc(SIG.teaser.label) + '</p>' + hl(SIG.teaser.h, 'h2', 'h-sec') + '</div><div class="stack"><p class="lead">' + esc(SIG.teaser.p) + '</p>' + faux(SIG.teaser.cta) + '</div></a></div>') : '') +
       sec({ cls: 'svc-sec', tone: 'light', attrs: 'style="padding-top:0"' },
         '<div class="tools" data-tone="light"><div class="wrap tools-in">' +
           '<div class="tools-row"><label class="search"><span class="sr-only">' + C.search + '</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input type="search" id="svcSearch" placeholder="' + C.search + '" autocomplete="off" enterkeyhint="search"></label></div>' +
@@ -771,6 +832,7 @@
       if (route === 'companies-and-hotels') return companies();
       if (route === 'about') return about();
       if (route === 'contact') return contact();
+      if (route === 'signature') return signature();
       if (route === 'privacy' || route === 'terms') return legal(route);
       var m = route.match(/^worlds-([a-z]+)$/), w = m && worldById(m[1]);
       if (w) return world(w);

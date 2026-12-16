@@ -8,15 +8,16 @@ const HIDE = new Set(['id', 'num', 'route', 'path', 'img', 'thumb', 'video', 'hr
 const PAGES = [
   ['home', 'Home page'], ['about', 'About page'], ['contact', 'Contact page'], ['proof', 'Home page: Our promise'],
   ['zeal', 'ZEAL page'], ['tiers', 'ZEAL: membership levels'], ['membership', 'Membership page'], ['companies', 'Companies & Hotels page'],
-  ['services', 'Services page'], ['world', 'World pages: shared wording'], ['footer', 'Footer'], ['common', 'Buttons and menu'],
+  ['services', 'Services page'], ['signature', 'Signature experiences'], ['world', 'World pages: shared wording'], ['footer', 'Footer'], ['common', 'Buttons and menu'],
   ['notFound', 'Page not found'], ['legal', 'Privacy Policy and Terms']
 ];
 const NAMES = { title: 'Title', desc: 'Search engine description', h: 'Headline', p: 'Paragraph', lead: 'Intro', label: 'Section label', cta: 'Button text',
   link: 'Link text', note: 'Small print', hero: 'Opening section', text: 'Text', intro: 'Intro paragraphs', sections: 'Sections', items: 'Items', steps: 'Steps',
   sub: 'Subheading', line: 'Line', tags: 'Tags', name: 'Name', role: 'Role', quote: 'Quote', more: 'More paragraphs', promise: 'One-line promise',
-  moment: 'Closing line', alt: 'Image description (for screen readers)', chips: 'Highlight tags', kicker: 'Small heading', benefits: 'Benefits', instagram: 'Instagram', linkedin: 'LinkedIn', num: 'Number', id: 'Id', title_list: 'Headline' };
+  moment: 'Closing line', alt: 'Image description (for screen readers)', chips: 'Highlight tags', kicker: 'Small heading', benefits: 'Benefits', instagram: 'Instagram', linkedin: 'LinkedIn', num: 'Number', id: 'Id', title_list: 'Headline',
+  enabled: 'Show this section on the site', showPrices: 'Show prices', priceFrom: 'Put "From" before the price', comingSoon: 'Coming soon (not yet available)', show: 'Show on the site', atelier: 'Atelier', duration: 'Duration', price: 'Price (USD)', ateliers: 'Ateliers', services: 'Experiences' };
 const human = (k) => NAMES[k] || k.replace(/([a-z])([A-Z0-9])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase());
-const HELP = { h: 'One line per item. Put the accented word between asterisks, like *door*. Keep each line short.', label: 'First item is the small number, second is the label.' };
+const HELP = { h: 'One line per item. Put the accented word between asterisks, like *door*. Keep each line short.', label: 'First item is the small number, second is the label.', atelier: 'One of: crown, hair, skin, longevity, private, finishing.', showPrices: 'Off: each experience says the rate is shared by your concierge.' };
 
 function loadData() { const w = {}; new Function('window', fs.readFileSync(path.join(R, 'site/js/data.js'), 'utf8'))(w); return w.GCL; }
 const isTupleList = (v) => Array.isArray(v) && v.length && v.every((t) => Array.isArray(t)) && v[0].length <= 5;
@@ -88,6 +89,15 @@ function init() {
   fs.writeFileSync(path.join(R, '.pages.yml'), Y.join('\n') + '\n');
   console.log('content: wrote', files.length, 'files and .pages.yml');
 }
+function add(k) {
+  const G = loadData(), P = PAGES.find((p) => p[0] === k); if (!P) throw new Error('unknown page ' + k);
+  const name = 'page-' + k, obj = toEd(G.COPY[k]), yp = path.join(R, '.pages.yml');
+  fs.writeFileSync(path.join(CD, name + '.json'), JSON.stringify(obj, null, 2) + '\n');
+  let y = fs.readFileSync(yp, 'utf8'); if (y.includes('name: "' + name + '"')) { console.log('content: section already in .pages.yml'); return; }
+  const Y = ['  - name: ' + JSON.stringify(name), '    label: ' + JSON.stringify(P[1]), '    type: file', '    path: ' + JSON.stringify('content/' + name + '.json'), '    fields:'];
+  Object.keys(obj).forEach((kk) => Y.push(...field(kk, obj[kk], 6)));
+  fs.writeFileSync(yp, y.replace(/\n*$/, '\n') + Y.join('\n') + '\n'); console.log('content: added', name);
+}
 function build() {
   const rd = (n) => JSON.parse(fs.readFileSync(path.join(CD, n + '.json'), 'utf8'));
   const out = { settings: rd('settings'), worlds: fromEd(rd('worlds').worlds), copy: {} };
@@ -97,4 +107,4 @@ function build() {
   return out;
 }
 module.exports = { build };
-if (require.main === module) (process.argv[2] === 'init' ? init : build)();
+if (require.main === module) (process.argv[2] === 'init' ? init : process.argv[2] === 'add' ? () => add(process.argv[3]) : build)();

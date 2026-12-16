@@ -1387,3 +1387,167 @@ content:
                 label: "Text"
                 type: text
                 list: true
+  - name: "page-signature"
+    label: "Signature experiences"
+    type: file
+    path: "content/page-signature.json"
+    fields:
+      - name: "enabled"
+        label: "Show this section on the site"
+        type: boolean
+      - name: "showPrices"
+        label: "Show prices"
+        type: boolean
+        description: "Off: each experience says the rate is shared by your concierge."
+      - name: "title"
+        label: "Title"
+        type: string
+      - name: "desc"
+        label: "Search engine description"
+        type: text
+      - name: "label"
+        label: "Section label"
+        type: string
+        list: true
+        description: "First item is the small number, second is the label."
+      - name: "h"
+        label: "Headline"
+        type: string
+        list: true
+        description: "One line per item. Put the accented word between asterisks, like *door*. Keep each line short."
+      - name: "lead"
+        label: "Intro"
+        type: text
+      - name: "jump"
+        label: "Jump"
+        type: string
+      - name: "statusNow"
+        label: "Status Now"
+        type: string
+      - name: "statusSoon"
+        label: "Status Soon"
+        type: string
+      - name: "ctaNow"
+        label: "Cta Now"
+        type: string
+      - name: "ctaSoon"
+        label: "Cta Soon"
+        type: string
+      - name: "rateNote"
+        label: "Rate Note"
+        type: string
+      - name: "from"
+        label: "From"
+        type: string
+      - name: "finishingNote"
+        label: "Finishing Note"
+        type: string
+      - name: "note"
+        label: "Small print"
+        type: text
+      - name: "teaser"
+        label: "Teaser"
+        type: object
+        fields:
+          - name: "label"
+            label: "Section label"
+            type: string
+            description: "First item is the small number, second is the label."
+          - name: "h"
+            label: "Headline"
+            type: string
+            list: true
+            description: "One line per item. Put the accented word between asterisks, like *door*. Keep each line short."
+          - name: "p"
+            label: "Paragraph"
+            type: text
+          - name: "cta"
+            label: "Button text"
+            type: string
+      - name: "world"
+        label: "World"
+        type: object
+        hidden: true
+        fields:
+          - name: "label"
+            label: "Section label"
+            type: string
+            description: "First item is the small number, second is the label."
+          - name: "h"
+            label: "Headline"
+            type: string
+            list: true
+            description: "One line per item. Put the accented word between asterisks, like *door*. Keep each line short."
+          - name: "cta"
+            label: "Button text"
+            type: string
+      - name: "begin"
+        label: "Begin"
+        type: object
+        fields:
+          - name: "h"
+            label: "Headline"
+            type: string
+            list: true
+            description: "One line per item. Put the accented word between asterisks, like *door*. Keep each line short."
+          - name: "p"
+            label: "Paragraph"
+            type: string
+      - name: "ateliers"
+        label: "Ateliers"
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {name}"
+        fields:
+          - name: "id"
+            label: "Id"
+            type: string
+            hidden: true
+          - name: "name"
+            label: "Name"
+            type: string
+          - name: "world"
+            label: "World"
+            type: string
+            hidden: true
+          - name: "line"
+            label: "Line"
+            type: string
+      - name: "services"
+        label: "Experiences"
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {name}"
+        fields:
+          - name: "name"
+            label: "Name"
+            type: string
+          - name: "sub"
+            label: "Subheading"
+            type: string
+          - name: "atelier"
+            label: "Atelier"
+            type: string
+            description: "One of: crown, hair, skin, longevity, private, finishing."
+          - name: "text"
+            label: "Text"
+            type: text
+          - name: "duration"
+            label: "Duration"
+            type: string
+          - name: "price"
+            label: "Price (USD)"
+            type: number
+          - name: "priceFrom"
+            label: "Put \"From\" before the price"
+            type: boolean
+          - name: "comingSoon"
+            label: "Coming soon (not yet available)"
+            type: boolean
+          - name: "show"
+            label: "Show on the site"
+            type: boolean

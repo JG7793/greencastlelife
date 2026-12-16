@@ -1096,3 +1096,31 @@ button.btn.btn--lg { font-size: 12.5px; } button.btn.btn--sm { font-size: 10.5px
 .proof-item .num { font-family: var(--serif); font-size: 1.1rem; color: #55574d; }
 .proof-item h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 2.2vw, 2.1rem); line-height: 1.15; color: var(--fg); }
 .proof-item p { color: #55574d; }
+
+/* round 20: signature experiences */
+.sig-head { display: grid; grid-template-columns: 1fr; gap: clamp(16px, 2vw, 28px); align-items: end; }
+.sig-head .lead { max-width: 30em; color: var(--fg2); }
+.sig-grid { display: grid; grid-template-columns: 1fr; gap: clamp(18px, 2vw, 28px); }
+.sig-card { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: clamp(24px, 2.4vw, 34px); border: 1px solid rgba(var(--gold-rgb), 0.42); background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.01) 100%); transition: border-color var(--t-hover) var(--ease); }
+@media (hover: hover) { .sig-card:hover { border-color: var(--gold); } }
+.sig-status { display: inline-flex; align-items: center; gap: 9px; font: 500 11px/1.3 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+.sig-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.sig-card.is-soon .sig-status { color: var(--champagne); }
+.sig-card.is-soon .sig-status::before { background: transparent; border: 1px solid var(--champagne); }
+.sig-card h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.75rem, 2.3vw, 2.3rem); line-height: 1.08; color: var(--fg); margin-top: 6px; }
+.sig-sub { font: 500 12px/1.5 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--champagne); }
+.sig-text { color: var(--fg2); font-size: 0.97rem; line-height: 1.65; flex: 1; }
+.sig-meta { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; padding-top: 16px; border-top: 1px solid rgba(var(--gold-rgb), 0.3); font-size: 0.86rem; color: var(--fg2); }
+.sig-meta span:last-child { color: var(--fg); }
+.sig-jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.sig-jump .chip { background: rgba(var(--deepest-rgb), 0.35); }
+.sig-extras { display: grid; grid-template-columns: 1fr; gap: 0 var(--gap); border-top: 1px solid var(--hair); }
+.sig-extras li { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding: 20px 0; border-bottom: 1px solid var(--hair); }
+.sig-extras h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.3rem, 1.6vw, 1.55rem); color: var(--fg); }
+.sig-extras span { flex: none; font-size: 0.86rem; color: var(--fg2); }
+.sig-teaser.sec { padding-block: 0 clamp(28px, 4vw, 56px); }
+.sig-teaser-in { display: grid; grid-template-columns: 1fr; gap: clamp(20px, 3vw, 44px); align-items: end; padding: clamp(32px, 4.5vw, 64px) clamp(24px, 4vw, 64px); color: var(--fg); background: var(--deepest); border: 1px solid rgba(var(--gold-rgb), 0.45); }
+.sig-teaser-in .h-sec { font-size: clamp(2.2rem, 4vw, 3.8rem); }
+.sig-teaser-in .lead { color: var(--fg2); max-width: 30em; }
+@media (min-width: 700px) { .sig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sig-extras { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .sig-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sig-head, .sig-teaser-in { grid-template-columns: 1.2fr 1fr; } }
