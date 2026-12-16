@@ -576,14 +576,23 @@
     if (!SIG.showPrices || !(Number(s.price) > 0)) return SIG.rateNote;
     return (s.priceFrom ? SIG.from + ' ' : '') + '$' + Number(s.price).toLocaleString('en-US');
   };
-  function sigCard(s, A, i) {
+  function sigCard(s, A, i, plain) {
     var soon = !!s.comingSoon, cta = soon ? SIG.ctaSoon : SIG.ctaNow;
-    return '<li class="sig-card' + (soon ? ' is-soon' : '') + '" data-r style="--d:' + ((i % 3) * 0.08) + 's">' +
+    return '<li class="sig-card' + (soon ? ' is-soon' : '') + '"' + (plain ? '' : ' data-r style="--d:' + ((i % 3) * 0.08) + 's"') + ' data-text="' + esc((s.name + ' ' + s.sub + ' ' + s.text + ' ' + A.name + ' ' + SIG.teaser.label).toLowerCase()) + '">' +
       '<p class="sig-status">' + esc(soon ? SIG.statusSoon : SIG.statusNow) + '</p>' +
-      '<h3>' + esc(s.name) + '</h3>' + (s.sub ? '<p class="sig-sub">' + esc(s.sub) + '</p>' : '') +
+      '<h4>' + esc(s.name) + '</h4>' + (s.sub ? '<p class="sig-sub">' + esc(s.sub) + '</p>' : '') +
       '<p class="sig-text">' + esc(s.text) + '</p>' +
       '<p class="sig-meta"><span>' + esc(s.duration) + '</span><span>' + esc(sigPrice(s)) + '</span></p>' +
       tlink(cta, '#begin', (A.world ? 'data-ctx-world="' + A.world + '" ' : '') + 'data-ctx-service="' + esc(s.name) + '" data-track="service_click" aria-label="' + esc(cta + ': ' + s.name) + '"') + '</li>';
+  }
+  /* the premium block inside a Services group: every atelier that belongs to that world ('' = the collection's own group) */
+  function sigBlock(worldId) {
+    if (!sigOn()) return '';
+    var parts = SIG.ateliers.filter(function (A) { return (A.world || '') === worldId && A.id !== 'finishing'; }).map(function (A) {
+      var list = sigList(A.id); if (!list.length) return '';
+      return '<div class="sig-at"><div class="sig-at-head"><h3>' + esc(A.name) + '</h3><p>' + esc(A.line) + '</p></div><ul class="sig-grid">' + list.map(function (s, i) { return sigCard(s, A, i, true); }).join('') + '</ul></div>';
+    }).join('');
+    return parts ? '<div class="sig-block" data-tone="dark" data-surface="deep"><p class="label">' + esc(SIG.teaser.label) + '</p>' + parts + '</div>' : '';
   }
   /* the block a world page shows: its own ateliers, available experiences first, three at most */
   function sigWorldSec(w, num) {
@@ -595,35 +604,7 @@
     return sec({ cls: 'sig-sec', tone: 'dark', surface: 'deep', label: SIG.world.label, attrs: 'data-nopill' },
       '<div class="wrap stack stack--lg"><div class="stack">' + label([num, SIG.world.label]) + hl(SIG.world.h, 'h2', 'h-sec') + '</div>' +
       '<ul class="sig-grid">' + picks.map(function (x, i) { return sigCard(x[0], x[1], i); }).join('') + '</ul>' +
-      '<div data-r>' + tlink(SIG.world.cta, '#signature') + '</div></div>');
-  }
-  function signature() {
-    if (!sigOn()) return notFound();
-    var groups = SIG.ateliers.map(function (A) { return [A, sigList(A.id)]; }).filter(function (g) { return g[1].length; });
-    var jump = '<nav class="sig-jump" aria-label="' + esc(SIG.jump) + '" data-r style="--d:.4s">' + groups.map(function (g) {
-      return '<button class="chip" type="button" data-sig-jump="sig-' + g[0].id + '">' + esc(g[0].name) + '</button>'; }).join('') + '</nav>';
-    var html = pageHero({ quiet: true, cls: 'phero--sig', img: IMG.velvet, alt: '', label: SIG.label, h: SIG.h, p: SIG.lead, extra: jump });
-    groups.forEach(function (g, k) {
-      var A = g[0], list = g[1], w = A.world && worldById(A.world), n = ('0' + (k + 2)).slice(-2);
-      var head = '<div class="sig-head"><div class="stack">' + label([n, w ? w.name : SIG.teaser.label]) + '<h2 class="hl h-sec" data-r>' + esc(A.name) + '</h2></div><p class="lead" data-r>' + esc(A.line) + '</p></div>';
-      if (A.id === 'finishing') {
-        html += sec({ cls: 'sig-sec', id: 'sig-' + A.id, tone: 'light', surface: 'stone', label: A.name },
-          '<div class="wrap stack stack--lg">' + head + '<ul class="sig-extras">' + list.map(function (s, i) {
-            return '<li data-r style="--d:' + (i * 0.05) + 's"><h3>' + esc(s.name) + '</h3><span>' + esc(s.duration) + (SIG.showPrices && Number(s.price) > 0 ? ' · ' + esc(sigPrice(s)) : '') + '</span></li>'; }).join('') + '</ul>' +
-          '<p class="note" data-r>' + esc(SIG.finishingNote) + '</p></div>');
-      } else {
-        html += sec({ cls: 'sig-sec', id: 'sig-' + A.id, tone: 'dark', surface: k % 2 ? '' : 'deep', label: A.name, attrs: 'data-nopill' },
-          '<div class="wrap stack stack--lg">' + head + '<ul class="sig-grid">' + list.map(function (s, i) { return sigCard(s, A, i); }).join('') + '</ul></div>');
-      }
-    });
-    html += ctaBand({ h: SIG.begin.h, p: SIG.begin.p, buttons: btn(CM.begin, '#begin', 'btn--lg', 'data-ctx-service="' + esc(SIG.teaser.label) + '"'), note: SIG.note });
-    html += nextPanel({ route: 'services', label: COPY.services.label[1], h: COPY.services.h, img: IMG.b, cta: CM.enter });
-    return { title: SIG.title, desc: SIG.desc, path: '/signature', html: html, init: function (root) {
-      root.addEventListener('click', function (e) {
-        var b = e.target.closest('[data-sig-jump]'), t = b && document.getElementById(b.dataset.sigJump); if (!t) return;
-        G.scroll.to(Math.max(0, G.scroll.topOf(t) - 40), { duration: 0.9, immediate: env.RM });
-      });
-    } };
+      '<div data-r>' + tlink(SIG.world.cta, '#services', 'data-filter-world="' + w.id + '"') + '</div></div>');
   }
 
   /* ============================================================ SERVICES */
@@ -631,31 +612,38 @@
     var C = COPY.services, listed = WORLDS.filter(function (w) { return w.list; });
     var groups = listed.map(function (w) {
       return '<section class="svc-world svc-world--' + w.id + '" id="sw-' + w.id + '" data-world="' + w.id + '"><header class="svc-banner"><img src="' + IMG.door[w.id].replace('.webp', '-1280.webp') + '" alt="" loading="lazy" decoding="async"><div><span class="num" aria-hidden="true">' + w.num + '</span><h2 class="hl">' + esc(w.name) + '</h2><p>' + esc(w.promise) + '</p></div></header>' +
+        sigBlock(w.id) +
         w.categories.map(function (cat) {
           var all = SERVICES.filter(function (s) { return s.world === w.id && s.cat === cat; });
           return '<div class="svc-cat"><div class="svc-head"><h3>' + esc(cat) + '</h3><a href="#' + w.route + '">' + esc(w.name) + '</a></div><ul class="svc-list">' + all.map(function (s) { return svcRow(s, w); }).join('') + '</ul></div>';
         }).join('') + '</section>';
     }).join('');
+    /* the collection's own group: private experiences and the finishing touches */
+    if (sigOn()) {
+      var fin = sigList('finishing'), own = sigBlock('');
+      if (own || fin.length) groups += '<section class="svc-world svc-world--signature" id="sw-signature" data-world="signature"><header class="svc-banner"><img src="' + IMG.velvet.replace('.webp', '-1280.webp') + '" alt="" loading="lazy" decoding="async"><div><h2 class="hl">' + esc(SIG.teaser.label) + '</h2><p>' + esc(SIG.teaser.p) + '</p></div></header>' + own +
+        (fin.length ? '<div class="sig-fin"><div class="svc-head"><h3>' + esc(SIG.ateliers.filter(function (A) { return A.id === 'finishing'; })[0].name) + '</h3><span>' + esc(SIG.finishingNote) + '</span></div><ul class="sig-extras">' + fin.map(function (s) {
+          return '<li class="sig-card sig-card--row" data-text="' + esc((s.name + ' ' + SIG.teaser.label).toLowerCase()) + '"><h4>' + esc(s.name) + '</h4><span>' + esc(s.duration) + (SIG.showPrices && Number(s.price) > 0 ? ' · ' + esc(sigPrice(s)) : '') + '</span></li>'; }).join('') + '</ul></div>' : '') + '</section>';
+    }
     var html = sec({ cls: 'lhero', tone: 'light' }, '<div class="wrap">' + label(C.label) + hl(C.h, 'h1', 'h-hero') + '<p class="lead" data-r style="--d:.3s">' + C.lead + '</p></div>') +
-      (sigOn() ? sec({ cls: 'sig-teaser', tone: 'light', label: SIG.teaser.label }, '<div class="wrap"><a class="sig-teaser-in" href="#signature" data-tone="dark" data-surface="deep" data-track="signature_click" data-r><div class="stack"><p class="label">' + esc(SIG.teaser.label) + '</p>' + hl(SIG.teaser.h, 'h2', 'h-sec') + '</div><div class="stack"><p class="lead">' + esc(SIG.teaser.p) + '</p>' + faux(SIG.teaser.cta) + '</div></a></div>') : '') +
       sec({ cls: 'svc-sec', tone: 'light', attrs: 'style="padding-top:0"' },
         '<div class="tools" data-tone="light"><div class="wrap tools-in">' +
           '<div class="tools-row"><label class="search"><span class="sr-only">' + C.search + '</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input type="search" id="svcSearch" placeholder="' + C.search + '" autocomplete="off" enterkeyhint="search"></label></div>' +
           '<div class="chips" role="group" aria-label="Service types"><button class="chip" type="button" aria-pressed="true" data-fw="all">' + C.all + '</button>' +
             listed.map(function (w) { return '<button class="chip" type="button" aria-pressed="false" data-fw="' + w.id + '">' + esc(w.name) + '</button>'; }).join('') +
-            '<button class="chip" type="button" aria-pressed="false" data-fh>' + CM.atHome + '</button></div>' +
+            '<button class="chip" type="button" aria-pressed="false" data-fh>' + CM.atHome + '</button>' + (sigOn() ? '<button class="chip chip--sig" type="button" aria-pressed="false" data-fs>' + esc(SIG.teaser.label) + '</button>' : '') + '</div>' +
         '</div></div>' +
         '<div class="wrap" id="svcWrap"><p class="label" id="svcCount" role="status" aria-live="polite" style="padding-top:28px"></p>' + groups +
           '<div class="svc-empty" id="svcEmpty" hidden><p class="lead">' + C.empty[0] + '</p><p>' + C.empty[1] + '</p><button class="tlink" type="button" id="svcClear"><span>' + C.clear + '</span>' + h.ARR + '</button></div>' +
-          '<p class="note" style="margin-top:56px">' + C.note + '</p></div>') +
+          '<p class="note" style="margin-top:56px">' + C.note + '</p>' + (sigOn() ? '<p class="note" style="margin-top:12px">' + esc(SIG.note) + '</p>' : '') + '</div>') +
       nextPanel({ route: 'zeal', label: C.next.label, h: C.next.h, img: G.IMG_M.e, cta: C.next.cta, attrs: 'data-track="membership_click"' });
     return { title: C.title, desc: C.desc, path: '/services', html: html, init: initServices };
   }
   /* Services: every type stays on the page. A type chip takes you to the top of that group;
      "at home" and search narrow the list. Nothing re-flows under the cursor mid-animation. */
   function initServices(root) {
-    var C = COPY.services, rows = $$('.svc', root), state = { home: false, q: '' }, startAt = G.servicesFilter || '';
-    G.servicesFilter = null;
+    var C = COPY.services, rows = $$('.svc', root), sigs = $$('.sig-card', root), state = { home: false, q: '', sig: !!G.servicesSig }, startAt = G.servicesFilter || '';
+    G.servicesFilter = null; G.servicesSig = false;
     var count = $('#svcCount', root), empty = $('#svcEmpty', root), input = $('#svcSearch', root), wrap = $('#svcWrap', root), tools = $('.tools', root);
     var chips = $$('[data-fw]', root), worlds = $$('.svc-world', root), current = 'all', jumping = false, jumpT;
     var mark = function (id) { if (id === current) return; current = id; chips.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.fw === id)); });
@@ -664,18 +652,21 @@
     var offset = function () { return tools.offsetHeight + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr-h')) || 72) + 12; };
     function apply() {
       var q = state.q.trim().toLowerCase(), n = 0;
-      rows.forEach(function (r) { var ok = (!state.home || r.dataset.home === '1') && (!q || r.dataset.text.indexOf(q) > -1); r.classList.toggle('is-gone', !ok); if (ok) n++; });
+      rows.forEach(function (r) { var ok = !state.sig && (!state.home || r.dataset.home === '1') && (!q || r.dataset.text.indexOf(q) > -1); r.classList.toggle('is-gone', !ok); if (ok) n++; });
+      sigs.forEach(function (r) { var ok = !state.home && (!q || r.dataset.text.indexOf(q) > -1); r.classList.toggle('is-gone', !ok); if (ok) n++; });
       $$('.svc-cat', root).forEach(function (c) { c.classList.toggle('is-gone', !$('.svc:not(.is-gone)', c)); });
-      worlds.forEach(function (w) { w.classList.toggle('is-gone', !$('.svc:not(.is-gone)', w)); });
+      $$('.sig-at, .sig-block, .sig-fin', root).forEach(function (c) { c.classList.toggle('is-gone', !$('.sig-card:not(.is-gone)', c)); });
+      worlds.forEach(function (w) { w.classList.toggle('is-gone', !$('.svc:not(.is-gone), .sig-card:not(.is-gone)', w)); });
       count.textContent = C.count(n); empty.hidden = n > 0;
       $('[data-fh]', root).setAttribute('aria-pressed', String(state.home));
+      var fs = $('[data-fs]', root); if (fs) fs.setAttribute('aria-pressed', String(state.sig));
       chips.forEach(function (b) { if (b.dataset.fw === 'all') return; var w = document.getElementById('sw-' + b.dataset.fw); b.disabled = !!(w && w.classList.contains('is-gone')); });
       ScrollTrigger.refresh();
     }
     /* go to the top of a group (or of the whole list) and stay there */
     function go(id, immediate) {
       var t = id === 'all' ? wrap : document.getElementById('sw-' + id); if (!t) return;
-      if (t.classList.contains('is-gone')) { state = { home: false, q: '' }; input.value = ''; apply(); }
+      if (t.classList.contains('is-gone')) { state = { home: false, q: '', sig: false }; input.value = ''; apply(); }
       jumping = true; clearTimeout(jumpT); mark(id);
       var y = Math.max(0, G.scroll.topOf(t) - offset() + (id === 'all' ? 0 : parseFloat(getComputedStyle(t).paddingTop) - 8));
       var far = Math.abs(y - window.scrollY) > window.innerHeight * 3;
@@ -689,12 +680,14 @@
     function settle() { var top = G.scroll.topOf(wrap) - offset(); if (window.scrollY > top) { G.scroll.to(Math.max(0, top), { immediate: true }); } if (!env.RM) gsap.fromTo(wrap, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power1.out', overwrite: true, clearProps: 'opacity' }); }
     root.addEventListener('click', function (e) {
       var b = e.target.closest('[data-fw]'); if (b) { go(b.dataset.fw); return; }
-      if (e.target.closest('[data-fh]')) { state.home = !state.home; apply(); settle(); return; }
-      if (e.target.closest('#svcClear')) { state = { home: false, q: '' }; input.value = ''; apply(); settle(); input.focus(); return; }
+      if (e.target.closest('[data-fh]')) { state.home = !state.home; if (state.home) state.sig = false; apply(); settle(); return; }
+      if (e.target.closest('[data-fs]')) { state.sig = !state.sig; if (state.sig) state.home = false; apply(); settle(); return; }
+      if (e.target.closest('#svcClear')) { state = { home: false, q: '', sig: false }; input.value = ''; apply(); settle(); input.focus(); return; }
     });
     var deb; input.addEventListener('input', function () { clearTimeout(deb); deb = setTimeout(function () { state.q = input.value; apply(); settle(); }, 160); });
     /* the chip for the group you are reading lights up as you scroll */
     worlds.forEach(function (w) {
+      if (w.dataset.world === 'signature') return;
       ScrollTrigger.create({ trigger: w, start: function () { return 'top ' + (offset() + 60) + 'px'; }, end: function () { return 'bottom ' + (offset() + 60) + 'px'; },
         onToggle: function (self) { if (jumping) return; if (self.isActive) mark(w.dataset.world); else if (w === worlds[0] && self.direction < 0) mark('all'); } });
     });
@@ -832,7 +825,7 @@
       if (route === 'companies-and-hotels') return companies();
       if (route === 'about') return about();
       if (route === 'contact') return contact();
-      if (route === 'signature') return signature();
+      if (route === 'signature') { G.servicesSig = true; return services(); }
       if (route === 'privacy' || route === 'terms') return legal(route);
       var m = route.match(/^worlds-([a-z]+)$/), w = m && worldById(m[1]);
       if (w) return world(w);

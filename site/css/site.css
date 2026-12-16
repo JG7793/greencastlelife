@@ -1107,7 +1107,7 @@ button.btn.btn--lg { font-size: 12.5px; } button.btn.btn--sm { font-size: 10.5px
 .sig-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
 .sig-card.is-soon .sig-status { color: var(--champagne); }
 .sig-card.is-soon .sig-status::before { background: transparent; border: 1px solid var(--champagne); }
-.sig-card h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.75rem, 2.3vw, 2.3rem); line-height: 1.08; color: var(--fg); margin-top: 6px; }
+.sig-card h3, .sig-card h4 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.75rem, 2.3vw, 2.3rem); line-height: 1.08; color: var(--fg); margin-top: 6px; }
 .sig-sub { font: 500 12px/1.5 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--champagne); }
 .sig-text { color: var(--fg2); font-size: 0.97rem; line-height: 1.65; flex: 1; }
 .sig-meta { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; padding-top: 16px; border-top: 1px solid rgba(var(--gold-rgb), 0.3); font-size: 0.86rem; color: var(--fg2); }
@@ -1124,3 +1124,15 @@ button.btn.btn--lg { font-size: 12.5px; } button.btn.btn--sm { font-size: 10.5px
 .sig-teaser-in .lead { color: var(--fg2); max-width: 30em; }
 @media (min-width: 700px) { .sig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sig-extras { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .sig-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sig-head, .sig-teaser-in { grid-template-columns: 1.2fr 1fr; } }
+
+/* round 21: signature experiences inside the Services page */
+.sig-block { margin-top: clamp(28px, 4vw, 56px); padding: clamp(22px, 3.4vw, 56px); background: var(--deepest); color: var(--fg); border: 1px solid rgba(var(--gold-rgb), 0.45); display: flex; flex-direction: column; gap: clamp(26px, 3.4vw, 48px); }
+.sig-at { display: flex; flex-direction: column; gap: clamp(18px, 2vw, 28px); }
+.sig-at-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding-bottom: 14px; border-bottom: 1px solid rgba(var(--gold-rgb), 0.3); }
+.sig-at-head h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 3vw, 2.8rem); line-height: 1.05; color: var(--fg); }
+.sig-at-head p { color: var(--fg2); font-size: 0.95rem; }
+.sig-fin { margin-top: clamp(32px, 4vw, 56px); }
+.sig-card--row { display: flex; flex-direction: row; align-items: baseline; padding: 20px 0; border: 0; border-bottom: 1px solid var(--hair); background: none; }
+.sig-card--row h4 { margin: 0; font-size: clamp(1.3rem, 1.6vw, 1.55rem); }
+.sig-block.is-gone, .sig-at.is-gone, .sig-fin.is-gone, .sig-card.is-gone { display: none; }
+.chip--sig { border-color: var(--gold-deep); }
