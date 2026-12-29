@@ -22,6 +22,8 @@
   /* a world image at the right resolution for its box, so nothing is ever upscaled */
   var worldImg = function (w, alt, sizes) { return '<img src="' + w.img + '" srcset="' + w.thumb + ' 560w, ' + w.img.replace('.webp', '-1280.webp') + ' 900w, ' + w.img + ' 1600w" sizes="' + sizes + '" alt="' + esc(alt) + '" loading="lazy" decoding="async">'; };
   var archFig = function (src, alt, extra) { return '<figure class="arch" data-r><div class="par">' + img(src, alt) + (extra || '') + '</div></figure>'; };
+  /* a footnote: the short gold line that sits beside a headline */
+  var fnote = function (t, attrs) { return t ? '<p class="fnote" data-r ' + (attrs || '') + '>' + esc(t) + '</p>' : ''; };
   var worldById = function (id) { return WORLDS.filter(function (w) { return w.id === id; })[0]; };
 
   function stepsHTML(steps) {
@@ -87,7 +89,7 @@
         '</div>' +
         '<div class="walk-hero" data-still="' + I.a + '">' +
           '<button class="walk-skip" type="button" data-scroll="#worlds" data-jump>' + C.hero.skip + '</button>' +
-          '<div class="hero-top">' + label(C.hero.label) + hl(C.hero.h, 'h1', 'h-hero', 'style="--d:.15s"') + '</div>' +
+          '<div class="hero-top">' + label(C.hero.label) + hl(C.hero.h, 'h1', 'h-hero', 'style="--d:.15s"') + (C.hero.quote ? '<p class="hero-quote" data-r style="--d:.4s">' + esc(C.hero.quote) + '</p>' : '') + '</div>' +
           '<div class="hero-base">' +
             '<p class="hero-sub" data-r style="--d:.5s">' + C.hero.sub + '</p>' +
             '<div class="walk-cue" aria-hidden="true" data-r style="--d:.9s"><span>' + C.hero.cue + '</span><i></i></div>' +
@@ -96,10 +98,10 @@
         '</div>' +
         '<div class="walk-welcome" data-still="' + I.c + '">' + '<p class="label"><span>' + C.welcome.label[0] + '</span> — ' + C.welcome.label[1] + '</p>' +
           hl(C.welcome.h, 'h2', 'h-hero', 'data-nr') + '<p class="welcome-line">' + C.welcome.line + '</p>' +
-          '<ul class="welcome-tags">' + C.welcome.tags.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
+          '<ul class="welcome-tags">' + C.welcome.tags.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' + (C.welcome.foot ? '<p class="fnote">' + esc(C.welcome.foot) + '</p>' : '') +
         '</div>' +
         '<nav class="walk-rooms" aria-label="' + C.worlds.label[1] + '"><p class="walk-rooms-hint">' + (env.FINE ? C.rooms.hint : C.rooms.hintTouch) + '</p>' +
-          WORLDS.map(function (w) { return '<a class="room" href="#' + w.route + '" data-room="' + w.id + '" data-cursor="' + CM.enter + '" tabindex="-1"><span><b>' + w.num + '</b>' + esc(w.name) + '</span></a>'; }).join('') +
+          WORLDS.map(function (w) { return '<a class="room" href="#' + w.route + '" data-room="' + w.id + '" data-cursor="' + CM.enter + ' →" tabindex="-1"><span><b>' + w.num + '</b>' + esc(w.name) + '<i class="room-go" aria-hidden="true">→</i></span></a>'; }).join('') +
           WORLDS.map(function (w) { return '<a class="room-hit" href="#' + w.route + '" aria-hidden="true" tabindex="-1"></a>'; }).join('') +
         '</nav>' +
       '</div>');
@@ -111,8 +113,8 @@
     }).join('');
     var worlds = sec({ cls: 'worlds', id: 'worlds', tone: 'dark', label: C.worlds.label[1], attrs: 'data-nopill' },
       '<div class="worlds-stage">' +
-        '<div class="worlds-head wrap"><div>' + label(C.worlds.label) + hl(C.worlds.h, 'h2', 'h-sec') + '</div>' +
-        '<div class="worlds-count" aria-hidden="true"><b><i>' + WORLDS.map(function (w) { return '<span>' + w.num + '</span>'; }).join('') + '</i></b><small>/ 06</small></div></div>' +
+        '<div class="worlds-head wrap"><div>' + label(C.worlds.label) + hl(C.worlds.h, 'h2', 'h-sec') + fnote(C.worlds.foot) + '</div>' +
+        '<div class="worlds-count" aria-hidden="true"><b><i>' + WORLDS.map(function (w) { return '<span>' + w.num + '</span>'; }).join('') + '</i></b><small>/ 06</small><span class="worlds-go">' + h.ARR + '</span></div></div>' +
         '<nav class="worlds-view" aria-label="' + C.worlds.label[1] + '"><div class="worlds-track">' + cards + '</div></nav>' +
       '</div>');
 
@@ -125,10 +127,11 @@
     ];
     var arranged = sec({ cls: 'arranged', id: 'arranged', tone: 'light', label: A.label[1] },
       '<div class="wrap arr-grid">' +
-        '<div class="arr-copy">' + label(A.label) + hl(A.h, 'h2', 'h-sec') + '<p class="lead" data-r>' + A.lead + '</p>' + stepsHTML(A.steps) + '<p class="note" data-r>' + A.note + '</p></div>' +
+        '<div class="arr-copy">' + label(A.label) + hl(A.h, 'h2', 'h-sec') + fnote(A.foot) + '<p class="lead" data-r>' + A.lead + '</p>' + stepsHTML(A.steps) + '<p class="note" data-r>' + A.note + '</p></div>' +
         '<div class="arr-media"><div class="pstack">' + stack.map(function (s, i) {
           return '<figure class="' + (i ? '' : 'is-on') + '">' + img(s[0], s[1]) + video(s[2], '', 'data-manual') + '</figure>';
-        }).join('') + '</div><div class="pstack-tabs" role="group" aria-label="Where we arrive">' + A.places.map(function (n, i) { return '<button type="button" aria-pressed="' + (i ? 'false' : 'true') + '" data-place="' + i + '">' + esc(n) + '</button>'; }).join('') + '</div></div>' +
+        }).join('') + '</div><div class="pstack-tabs" role="group" aria-label="Where we arrive">' + A.places.map(function (n, i) { return '<button type="button" aria-pressed="' + (i ? 'false' : 'true') + '" data-place="' + i + '">' + esc(n[0]) + '</button>'; }).join('') + '</div>' +
+          '<p class="pstack-sub" aria-live="polite">' + A.places.map(function (n, i) { return '<span' + (i ? '' : ' class="is-on"') + '>' + esc(n[1] || '') + '</span>'; }).join('') + '</p></div>' +
       '</div>');
 
     var M = C.membership;
@@ -152,7 +155,7 @@
 
     var B = C.begin;
     var begin = sec({ cls: 'begin-sec', id: 'begin-cta', tone: 'dark', surface: 'deep', attrs: 'data-nopill', label: B.label[1] },
-      '<div class="wrap">' + label(B.label) + hl(B.h, 'h2', 'h-sec') + '<p class="lead" data-r>' + B.p + '</p><div data-r>' + btn(CM.begin, '#begin', 'btn--lg') + '</div></div>');
+      '<div class="wrap">' + label(B.label) + fnote(B.foot) + hl(B.h, 'h2', 'h-sec') + '<p class="lead" data-r>' + B.p + '</p><div data-r>' + btn(CM.begin, '#begin', 'btn--lg') + '</div></div>');
 
     return { title: C.title, desc: C.desc, path: '/', html: walk + worlds + arranged + mem + comp + proof + begin, init: initHome };
   }
@@ -472,6 +475,7 @@
       if (i === idx) return; idx = i;
       figs.forEach(function (f, k) { f.classList.toggle('is-on', k === i); });
       tabs.forEach(function (t, k) { t.setAttribute('aria-pressed', String(k === i)); });
+      $$('.pstack-sub span', root).forEach(function (t, k) { t.classList.toggle('is-on', k === i); });
       playTop();
     };
     var run = function () { clearInterval(timer); timer = null; if (!seen || env.RM) return; timer = setInterval(function () { if (Date.now() < held) return; show((idx + 1) % figs.length); }, 5200); };
@@ -533,7 +537,7 @@
   function world(w) {
     var C = COPY.world, i = WORLDS.indexOf(w), nx = WORLDS[(i + 1) % WORLDS.length], n = 2;
     var num = function () { n += 1; return ('0' + (n - 1)).slice(-2); };
-    var out = pageHero({ img: w.img, alt: w.alt, video: w.video, label: ['01', C.label + ' ' + w.num], h: w.title, p: w.promise, num: w.num });
+    var out = pageHero({ img: w.img, alt: w.alt, video: w.video, label: ['01', C.label + ' ' + w.num], h: w.title, p: w.promise, num: w.num, extra: fnote(w.foot, 'style="--d:.45s"') });
 
     out += sec({ tone: 'light' }, '<div class="wrap split"><div class="split-copy">' + label([num(), C.introLabel]) +
       '<p class="lead" data-r style="font-size:clamp(1.35rem,2.1vw,2rem);line-height:1.3">' + esc(w.intro[0]) + '</p><p data-r>' + esc(w.intro[1]) + '</p></div>' +
@@ -553,6 +557,7 @@
         '<ul class="principles">' + w.principles.map(function (p, k) { return '<li data-r style="--d:' + (k * 0.06) + 's"><h3>' + esc(p[0]) + '</h3><p>' + esc(p[1]) + '</p></li>'; }).join('') + '</ul></div>');
     }
 
+    if (w.id === 'travel') { var TF = COPY.travelForm; out += sec({ tone: 'dark', attrs: 'data-nopill' }, '<div class="wrap split" style="align-items:center"><div class="split-copy">' + label([num(), TF.label[1]]) + hl(TF.ctaH, 'h2', 'h-sec') + '</div><div class="split-media stack" style="max-width:none"><p class="lead" data-r>' + esc(TF.ctaP) + '</p><div data-r>' + btn(TF.cta, '#travel-discovery', '', 'data-track="travel_form_click"') + '</div></div></div>'); }
     var sg = sigWorldSec(w, ('0' + n).slice(-2)); if (sg) { n += 1; out += sg; }
     out += sec({ cls: 'moment', tone: 'dark', surface: 'deep', attrs: 'data-media' }, '<div class="moment-media" aria-hidden="true"><div class="par">' + img(MOMENT[w.id], '', '', '100vw') + '</div><i class="edge edge-t"></i><i class="edge edge-b"></i></div>' +
       '<div class="wrap"><p class="quote hl" data-r>' + inlineEm(w.moment) + '</p></div>');
@@ -734,6 +739,7 @@
             '<div class="faq-a" id="faq' + i + '" role="region" aria-labelledby="faqb' + i + '"><div><p>' + esc(f[1]) + '</p></div></div></div>';
         }).join('') + '</div></div></div>') +
       ctaBand({ tone: 'dark', surface: 'zeal-bronze', pre: '<p class="zeal-word zeal-word--sm" data-r aria-hidden="true">ZEAL</p>', h: Z.cta.h, p: Z.cta.p, buttons: btn(CM.invite, '#zeal-invitation', 'btn--lg', inv), note: COPY.home.membership.note }) +
+      affiliateSec('dark', 'zeal-flat') +
       nextPanel({ route: 'services', label: Z.next.label, h: Z.next.h, img: IMG.velvet, cta: Z.next.cta });
     return { title: Z.title, desc: Z.desc, path: '/zeal', html: html };
   }
@@ -756,6 +762,7 @@
       sec({ tone: 'dark', attrs: 'data-nopill' }, '<div class="wrap split" style="align-items:start"><div class="split-copy">' + label(C.how.label) + hl(C.how.h, 'h2', 'h-sec') +
         '<div class="row" data-r>' + btn(C.company.cta, '#begin', '', 'data-ctx-who="company"') + btn(C.hotel.cta, '#begin', 'btn--line', 'data-ctx-who="hotel"') + '</div></div>' +
         '<div class="split-media" style="max-width:none">' + stepsHTML(C.how.steps) + '</div></div>') +
+      affiliateSec('light', 'stone') +
       nextPanel({ route: 'about', label: C.next.label, h: C.next.h, img: IMG.aboutHero });
     return { title: C.title, desc: C.desc, path: '/companies-and-hotels', html: html };
   }
@@ -784,6 +791,97 @@
   }
 
   /* ============================================================= CONTACT */
+  /* Affiliates: one invitation, shown on the Companies and ZEAL pages */
+  function affiliateSec(tone, surface) {
+    var F = COPY.affiliate;
+    return sec({ cls: 'aff', tone: tone, surface: surface, label: F.label, attrs: 'data-nopill' },
+      '<div class="wrap split" style="align-items:center"><div class="split-copy"><p class="label" data-r>' + esc(F.label) + '</p>' + hl(F.h, 'h2', 'h-sec') + '</div>' +
+      '<div class="split-media stack" style="max-width:none"><p class="lead" data-r>' + esc(F.p) + '</p><div data-r>' + btn(F.cta, '#begin', '', 'data-ctx-who="partner" data-track="partner_click"') + '</div></div></div>');
+  }
+
+  /* ========================================================== PHILOSOPHY */
+  function philosophy() {
+    var P = COPY.philosophy, T = P.intent, S = P.standard, B = P.begin;
+    var html = pageHero({ quiet: true, img: IMG.c || IMG.aboutHero, alt: '', label: P.hero.label, h: P.hero.h, p: P.hero.p, extra: fnote(COPY.home.welcome.foot, 'style="--d:.45s"') }) +
+      sec({ tone: 'light' }, '<div class="wrap split" style="align-items:start"><div class="split-copy">' + label(T.label) + fnote(T.foot) + hl(T.h, 'h2', 'h-sec') + '</div>' +
+        '<div class="split-media stack" style="max-width:none"><p class="lead" data-r style="font-size:clamp(1.35rem,2.1vw,2rem);line-height:1.3">' + esc(T.lead) + '</p>' + T.p.map(function (x) { return '<p data-r>' + esc(x) + '</p>'; }).join('') + '</div></div>') +
+      sec({ cls: 'pillars', tone: 'light', surface: 'stone' }, '<div class="wrap"><ul class="pillar-list">' + P.pillars.map(function (x, i) { return '<li data-r style="--d:' + (i * 0.1) + 's"><span class="num" aria-hidden="true">0' + (i + 1) + '</span><h3>' + esc(x) + '</h3></li>'; }).join('') + '</ul></div>') +
+      sec({ cls: 'moment', tone: 'dark', surface: 'deep', attrs: 'data-media' }, '<div class="moment-media" aria-hidden="true"><div class="par">' + img(MOMENT.lifestyle, '', '', '100vw') + '</div><i class="edge edge-t"></i><i class="edge edge-b"></i></div>' +
+        '<div class="wrap">' + fnote(P.moment.foot) + '<p class="quote hl" data-r>' + inlineEm(P.moment.quote) + '</p></div>') +
+      sec({ tone: 'light' }, '<div class="wrap split" style="align-items:start"><div class="split-copy">' + label(S.label) + fnote(S.foot) + hl(S.h, 'h2', 'h-sec') + '</div>' +
+        '<div class="split-media stack" style="max-width:none"><p class="lead" data-r>' + esc(S.p) + '</p><div data-r>' + tlink(S.cta, '#worlds-sustainability') + '</div></div></div>') +
+      ctaBand({ tone: 'dark', surface: 'deep', pre: fnote(B.foot), h: B.h, p: B.p, buttons: btn(CM.begin, '#begin', 'btn--lg') + btn(B.cta2, '#zeal', 'btn--line', 'data-track="membership_click"') });
+    return { title: P.title, desc: P.desc, path: '/philosophy', html: html };
+  }
+
+  /* ==================================================== TRAVEL DISCOVERY */
+  /* One long page, not a wizard: people fill this in with their plans in front of them. Sent through window.submitIntake. */
+  function travelForm() {
+    var F = COPY.travelForm, Q = G.TRAVEL_Q, K = F.contact;
+    var field = function (f, pre) {
+      var id = pre + f.id, help = f.help ? '<p class="tf-help" id="' + id + 'h">' + esc(f.help) + '</p>' : '';
+      if (f.options) {
+        return '<div class="tf-q" role="group" aria-labelledby="' + id + 'l"><p class="lab" id="' + id + 'l">' + esc(f.label) + '</p>' + help + '<div class="opts opts--sm">' + f.options.map(function (o) {
+          return '<button type="button" class="opt" aria-pressed="false" data-f="' + f.id + '"' + (f.single ? ' data-single' : '') + ' data-v="' + esc(o) + '"><span>' + esc(o) + '</span></button>'; }).join('') + '</div>' +
+          (f.other ? '<div class="field" style="max-width:420px;margin-top:14px"><label for="' + id + 'o">' + esc(f.other) + '</label><input id="' + id + 'o" type="text" maxlength="200" data-k="' + f.id + 'Other"></div>' : '') + '</div>';
+      }
+      return '<div class="tf-q field"><label for="' + id + '">' + esc(f.label) + '</label>' + help + '<textarea id="' + id + '" rows="3" maxlength="2000" data-k="' + f.id + '"' + (f.help ? ' aria-describedby="' + id + 'h"' : '') + '></textarea></div>';
+    };
+    var contact = function (pre) {
+      return '<div class="tf-row"><div class="tf-q field"><label for="' + pre + 'name">' + esc(K.name) + '</label><input id="' + pre + 'name" type="text" autocomplete="name" maxlength="120" data-k="name"></div>' +
+        '<div class="tf-q field"><label for="' + pre + 'email">' + esc(K.email) + '</label><input id="' + pre + 'email" type="email" autocomplete="email" inputmode="email" maxlength="160" data-k="email"></div>' +
+        '<div class="tf-q field"><label for="' + pre + 'phone">' + esc(K.phone) + '</label><input id="' + pre + 'phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" data-k="phone"></div></div>' +
+        field({ id: 'reach', label: K.reach, options: K.reachOptions }, pre);
+    };
+    var form = function (mode, secs, on) {
+      var pre = 'tf' + mode;
+      return '<form class="tf" data-mode="' + mode + '" novalidate' + (on ? '' : ' hidden') + '>' + secs.map(function (g, i) {
+        return '<fieldset class="tf-sec"><legend><span class="num" aria-hidden="true">0' + (i + 1) + '</span>' + esc(g.title) + (g.optional ? ' <small>' + esc(F.optional) + '</small>' : '') + '</legend>' +
+          (i === 0 ? contact(pre) : '') + g.fields.map(function (f) { return field(f, pre); }).join('') + '</fieldset>';
+      }).join('') +
+        '<p class="note">' + esc(F.privacy) + '</p>' +
+        '<label class="tf-consent"><input type="checkbox" data-consent><span>' + esc(F.consent) + '<a class="ulink" href="#privacy">' + esc(F.consentLink) + '</a>.</span></label>' +
+        '<p class="tf-err" role="alert"></p><div><button class="btn btn--lg" type="submit"><span>' + esc(F.send) + '</span>' + h.ARR + '</button></div></form>';
+    };
+    var html = pageHero({ quiet: true, img: worldById('travel').img, alt: '', label: F.label, h: F.h, p: F.lead }) +
+      sec({ cls: 'tf-sec-wrap', tone: 'dark', surface: 'deep', attrs: 'data-nopill' }, '<div class="wrap tf-wrap">' +
+        '<div class="tf-modes" role="group" aria-label="' + esc(F.label[1]) + '">' + F.modes.map(function (m, i) { return '<button type="button" class="chip" aria-pressed="' + (i ? 'false' : 'true') + '" data-tf-mode="' + i + '">' + esc(m) + '</button>'; }).join('') + '</div>' +
+        '<p class="tf-modehelp" aria-live="polite">' + esc(F.modeHelp[0]) + '</p>' +
+        form(0, Q.long, true) + form(1, [{ title: Q.long[0].title, fields: [] }].concat(Q.short), false) +
+        '<div class="tf-done" hidden tabindex="-1">' + '<h2 class="tf-doneh">' + inlineEm(F.doneH.join(' ')) + '</h2>' + '<p class="lead">' + esc(F.doneP) + '</p><p class="note tf-dev" hidden>' + esc(F.doneDev) + '</p><div class="row">' + btn(COPY.notFound.home, '#home') + '</div></div>' +
+      '</div>');
+    return { title: F.title, desc: F.desc, path: '/travel-discovery', html: html, init: function (root) {
+      var forms = $$('.tf', root), help = $('.tf-modehelp', root), done = $('.tf-done', root);
+      $$('[data-tf-mode]', root).forEach(function (b) { b.addEventListener('click', function () {
+        var m = +b.dataset.tfMode; $$('[data-tf-mode]', root).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        forms.forEach(function (f, i) { f.hidden = i !== m; }); help.textContent = F.modeHelp[m]; if (window.ScrollTrigger) ScrollTrigger.refresh();
+      }); });
+      forms.forEach(function (f) {
+        f.addEventListener('click', function (e) {
+          var o = e.target.closest('.opt'); if (!o) return;
+          var on = o.getAttribute('aria-pressed') !== 'true';
+          if (o.hasAttribute('data-single')) $$('.opt[data-f="' + o.dataset.f + '"]', f).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+          o.setAttribute('aria-pressed', String(on));
+        });
+        f.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var a = {}, err = $('.tf-err', f), sb = $('button[type=submit]', f);
+          $$('[data-k]', f).forEach(function (el) { var v = el.value.trim(); if (v) a[el.dataset.k] = v; });
+          $$('.opt[aria-pressed="true"]', f).forEach(function (o) { (a[o.dataset.f] = a[o.dataset.f] || []).push(o.dataset.v); });
+          if (!a.name || !(a.email || a.phone)) { err.textContent = F.errRequired; ($('[data-k="' + (a.name ? 'email' : 'name') + '"]', f)).focus(); return; }
+          if (!$('[data-consent]', f).checked) { err.textContent = F.errConsent; $('[data-consent]', f).focus(); return; }
+          err.textContent = ''; sb.disabled = true; $('span', sb).textContent = F.sending + '\u2026';
+          window.submitIntake({ form: f.dataset.mode === '1' ? 'vip-milestone-discovery' : 'travel-discovery', answers: a, consent: true, submittedAt: new Date().toISOString() }).then(function (res) {
+            G.u.track('travel_form_completed', { form: f.dataset.mode });
+            forms.forEach(function (x) { x.hidden = true; }); $('.tf-modes', root).hidden = true; help.hidden = true;
+            done.hidden = false; $('.tf-dev', done).hidden = !(res && res.dev); done.focus({ preventScroll: true });
+            G.scroll.to(Math.max(0, G.scroll.topOf(done) - 120), { duration: 0.8, immediate: env.RM });
+          }, function () { sb.disabled = false; $('span', sb).textContent = F.send; err.textContent = F.fail; });
+        });
+      });
+    } };
+  }
+
   function contact() {
     var C = COPY.contact, F = G.CONFIG;
     var vals = ['<a href="tel:' + F.CONTACT_TEL + '">' + F.CONTACT_PHONE + '</a>', '<a href="mailto:' + F.CONTACT_EMAIL + '">' + F.CONTACT_EMAIL + '</a>', '<span>' + F.CONTACT_PLACE + '</span>'];
@@ -825,6 +923,8 @@
       if (route === 'companies-and-hotels') return companies();
       if (route === 'about') return about();
       if (route === 'contact') return contact();
+      if (route === 'philosophy') return philosophy();
+      if (route === 'travel-discovery') return travelForm();
       if (route === 'signature') { G.servicesSig = true; return services(); }
       if (route === 'privacy' || route === 'terms') return legal(route);
       var m = route.match(/^worlds-([a-z]+)$/), w = m && worldById(m[1]);

@@ -64,6 +64,9 @@ content:
           - name: "moment"
             label: "Closing line"
             type: string
+          - name: "foot"
+            label: "Footnote line"
+            type: string
           - name: "chips"
             label: "Highlight tags"
             type: string
@@ -96,9 +99,12 @@ content:
             type: string
             list: true
             description: "One line per item. Put the accented word between asterisks, like *door*. Keep each line short."
+          - name: "quote"
+            label: "Quote"
+            type: string
           - name: "sub"
             label: "Subheading"
-            type: text
+            type: string
           - name: "cta2"
             label: "Cta 2"
             type: string
@@ -132,6 +138,9 @@ content:
             label: "Tags"
             type: string
             list: true
+          - name: "foot"
+            label: "Footnote line"
+            type: string
       - name: "rooms"
         label: "Rooms"
         type: object
@@ -156,6 +165,9 @@ content:
             type: string
             list: true
             description: "One line per item. Put the accented word between asterisks, like *door*. Keep each line short."
+          - name: "foot"
+            label: "Footnote line"
+            type: string
       - name: "arranged"
         label: "Arranged"
         type: object
@@ -170,6 +182,9 @@ content:
             type: string
             list: true
             description: "One line per item. Put the accented word between asterisks, like *door*. Keep each line short."
+          - name: "foot"
+            label: "Footnote line"
+            type: string
           - name: "lead"
             label: "Intro"
             type: string
@@ -189,8 +204,18 @@ content:
                 type: string
           - name: "places"
             label: "Places"
-            type: string
-            list: true
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{index}. {title}"
+            fields:
+              - name: "title"
+                label: "Title"
+                type: string
+              - name: "text"
+                label: "Text"
+                type: string
           - name: "note"
             label: "Small print"
             type: text
@@ -265,9 +290,12 @@ content:
             type: string
             list: true
             description: "One line per item. Put the accented word between asterisks, like *door*. Keep each line short."
+          - name: "foot"
+            label: "Footnote line"
+            type: string
           - name: "p"
             label: "Paragraph"
-            type: string
+            type: text
   - name: "page-about"
     label: "About page"
     type: file
@@ -1151,242 +1179,6 @@ content:
           - name: "cta"
             label: "Button text"
             type: string
-  - name: "page-world"
-    label: "World pages: shared wording"
-    type: file
-    path: "content/page-world.json"
-    fields:
-      - name: "label"
-        label: "Section label"
-        type: string
-        description: "First item is the small number, second is the label."
-      - name: "introLabel"
-        label: "Intro Label"
-        type: string
-      - name: "servicesLabel"
-        label: "Services Label"
-        type: string
-      - name: "servicesH"
-        label: "Services H"
-        type: string
-        list: true
-      - name: "fullMenu"
-        label: "Full Menu"
-        type: string
-      - name: "onLocH"
-        label: "On Loc H"
-        type: string
-        list: true
-      - name: "onLocP"
-        label: "On Loc P"
-        type: text
-      - name: "beginH"
-        label: "Begin H"
-        type: string
-        list: true
-      - name: "beginP"
-        label: "Begin P"
-        type: string
-      - name: "principlesLabel"
-        label: "Principles Label"
-        type: string
-      - name: "principlesH"
-        label: "Principles H"
-        type: string
-        list: true
-      - name: "draft"
-        label: "Draft"
-        type: string
-  - name: "page-footer"
-    label: "Footer"
-    type: file
-    path: "content/page-footer.json"
-    fields:
-      - name: "tagline"
-        label: "Tagline"
-        type: string
-      - name: "newsLabel"
-        label: "News Label"
-        type: string
-      - name: "newsPlaceholder"
-        label: "News Placeholder"
-        type: string
-      - name: "newsThanks"
-        label: "News Thanks"
-        type: string
-      - name: "newsError"
-        label: "News Error"
-        type: string
-      - name: "newsFail"
-        label: "News Fail"
-        type: string
-      - name: "location"
-        label: "Location"
-        type: string
-      - name: "illustrative"
-        label: "Illustrative"
-        type: string
-      - name: "legal"
-        label: "Legal"
-        type: string
-  - name: "page-common"
-    label: "Buttons and menu"
-    type: file
-    path: "content/page-common.json"
-    fields:
-      - name: "begin"
-        label: "Begin"
-        type: string
-      - name: "invite"
-        label: "Invite"
-        type: string
-      - name: "memberPricing"
-        label: "Member Pricing"
-        type: string
-      - name: "atHome"
-        label: "At Home"
-        type: string
-      - name: "enter"
-        label: "Enter"
-        type: string
-      - name: "next"
-        label: "Next"
-        type: string
-      - name: "skip"
-        label: "Skip"
-        type: string
-      - name: "nav"
-        label: "Nav"
-        type: object
-        fields:
-          - name: "worlds"
-            label: "Worlds"
-            type: string
-          - name: "services"
-            label: "Services"
-            type: string
-          - name: "membership"
-            label: "Membership"
-            type: string
-          - name: "companies"
-            label: "Companies"
-            type: string
-          - name: "about"
-            label: "About"
-            type: string
-          - name: "login"
-            label: "Login"
-            type: string
-          - name: "menu"
-            label: "Menu"
-            type: string
-          - name: "close"
-            label: "Close"
-            type: string
-      - name: "preview"
-        label: "Preview"
-        type: string
-  - name: "page-notFound"
-    label: "Page not found"
-    type: file
-    path: "content/page-notFound.json"
-    fields:
-      - name: "title"
-        label: "Title"
-        type: string
-      - name: "desc"
-        label: "Search engine description"
-        type: string
-      - name: "h"
-        label: "Headline"
-        type: string
-        list: true
-        description: "One line per item. Put the accented word between asterisks, like *door*. Keep each line short."
-      - name: "p"
-        label: "Paragraph"
-        type: string
-      - name: "home"
-        label: "Home"
-        type: string
-      - name: "worlds"
-        label: "Worlds"
-        type: string
-  - name: "page-legal"
-    label: "Privacy Policy and Terms"
-    type: file
-    path: "content/page-legal.json"
-    fields:
-      - name: "updated"
-        label: "Updated"
-        type: string
-      - name: "privacy"
-        label: "Privacy"
-        type: object
-        fields:
-          - name: "title"
-            label: "Title"
-            type: string
-          - name: "desc"
-            label: "Search engine description"
-            type: string
-          - name: "h"
-            label: "Headline"
-            type: string
-            list: true
-            description: "One line per item. Put the accented word between asterisks, like *door*. Keep each line short."
-          - name: "intro"
-            label: "Intro paragraphs"
-            type: text
-            list: true
-          - name: "sections"
-            label: "Sections"
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{index}. {title}"
-            fields:
-              - name: "title"
-                label: "Title"
-                type: string
-              - name: "text"
-                label: "Text"
-                type: text
-                list: true
-      - name: "terms"
-        label: "Terms"
-        type: object
-        fields:
-          - name: "title"
-            label: "Title"
-            type: string
-          - name: "desc"
-            label: "Search engine description"
-            type: text
-          - name: "h"
-            label: "Headline"
-            type: string
-            list: true
-            description: "One line per item. Put the accented word between asterisks, like *door*. Keep each line short."
-          - name: "intro"
-            label: "Intro paragraphs"
-            type: text
-            list: true
-          - name: "sections"
-            label: "Sections"
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{index}. {title}"
-            fields:
-              - name: "title"
-                label: "Title"
-                type: string
-              - name: "text"
-                label: "Text"
-                type: text
-                list: true
   - name: "page-signature"
     label: "Signature experiences"
     type: file
@@ -1551,3 +1343,471 @@ content:
           - name: "show"
             label: "Show on the site"
             type: boolean
+  - name: "page-world"
+    label: "World pages: shared wording"
+    type: file
+    path: "content/page-world.json"
+    fields:
+      - name: "label"
+        label: "Section label"
+        type: string
+        description: "First item is the small number, second is the label."
+      - name: "introLabel"
+        label: "Intro Label"
+        type: string
+      - name: "servicesLabel"
+        label: "Services Label"
+        type: string
+      - name: "servicesH"
+        label: "Services H"
+        type: string
+        list: true
+      - name: "fullMenu"
+        label: "Full Menu"
+        type: string
+      - name: "onLocH"
+        label: "On Loc H"
+        type: string
+        list: true
+      - name: "onLocP"
+        label: "On Loc P"
+        type: text
+      - name: "beginH"
+        label: "Begin H"
+        type: string
+        list: true
+      - name: "beginP"
+        label: "Begin P"
+        type: string
+      - name: "principlesLabel"
+        label: "Principles Label"
+        type: string
+      - name: "principlesH"
+        label: "Principles H"
+        type: string
+        list: true
+      - name: "draft"
+        label: "Draft"
+        type: string
+  - name: "page-footer"
+    label: "Footer"
+    type: file
+    path: "content/page-footer.json"
+    fields:
+      - name: "tagline"
+        label: "Tagline"
+        type: string
+      - name: "foot"
+        label: "Footnote line"
+        type: string
+      - name: "newsLabel"
+        label: "News Label"
+        type: string
+      - name: "newsPlaceholder"
+        label: "News Placeholder"
+        type: string
+      - name: "newsThanks"
+        label: "News Thanks"
+        type: string
+      - name: "newsError"
+        label: "News Error"
+        type: string
+      - name: "newsFail"
+        label: "News Fail"
+        type: string
+      - name: "location"
+        label: "Location"
+        type: string
+      - name: "illustrative"
+        label: "Illustrative"
+        type: string
+      - name: "legal"
+        label: "Legal"
+        type: string
+  - name: "page-common"
+    label: "Buttons and menu"
+    type: file
+    path: "content/page-common.json"
+    fields:
+      - name: "begin"
+        label: "Begin"
+        type: string
+      - name: "invite"
+        label: "Invite"
+        type: string
+      - name: "memberPricing"
+        label: "Member Pricing"
+        type: string
+      - name: "atHome"
+        label: "At Home"
+        type: string
+      - name: "enter"
+        label: "Enter"
+        type: string
+      - name: "next"
+        label: "Next"
+        type: string
+      - name: "skip"
+        label: "Skip"
+        type: string
+      - name: "nav"
+        label: "Nav"
+        type: object
+        fields:
+          - name: "worlds"
+            label: "Worlds"
+            type: string
+          - name: "services"
+            label: "Experiences"
+            type: string
+          - name: "membership"
+            label: "Membership"
+            type: string
+          - name: "companies"
+            label: "Companies"
+            type: string
+          - name: "about"
+            label: "About"
+            type: string
+          - name: "login"
+            label: "Login"
+            type: string
+          - name: "menu"
+            label: "Menu"
+            type: string
+          - name: "close"
+            label: "Close"
+            type: string
+      - name: "preview"
+        label: "Preview"
+        type: string
+  - name: "page-affiliate"
+    label: "Affiliates section"
+    type: file
+    path: "content/page-affiliate.json"
+    fields:
+      - name: "label"
+        label: "Section label"
+        type: string
+        description: "First item is the small number, second is the label."
+      - name: "h"
+        label: "Headline"
+        type: string
+        list: true
+        description: "One line per item. Put the accented word between asterisks, like *door*. Keep each line short."
+      - name: "p"
+        label: "Paragraph"
+        type: text
+      - name: "cta"
+        label: "Button text"
+        type: string
+  - name: "page-philosophy"
+    label: "Philosophy page"
+    type: file
+    path: "content/page-philosophy.json"
+    fields:
+      - name: "title"
+        label: "Title"
+        type: string
+      - name: "desc"
+        label: "Search engine description"
+        type: text
+      - name: "menu"
+        label: "Menu"
+        type: string
+      - name: "hero"
+        label: "Opening section"
+        type: object
+        fields:
+          - name: "label"
+            label: "Section label"
+            type: string
+            list: true
+            description: "First item is the small number, second is the label."
+          - name: "h"
+            label: "Headline"
+            type: string
+            list: true
+            description: "One line per item. Put the accented word between asterisks, like *door*. Keep each line short."
+          - name: "p"
+            label: "Paragraph"
+            type: string
+      - name: "intent"
+        label: "Intent"
+        type: object
+        fields:
+          - name: "label"
+            label: "Section label"
+            type: string
+            list: true
+            description: "First item is the small number, second is the label."
+          - name: "foot"
+            label: "Footnote line"
+            type: string
+          - name: "h"
+            label: "Headline"
+            type: string
+            list: true
+            description: "One line per item. Put the accented word between asterisks, like *door*. Keep each line short."
+          - name: "lead"
+            label: "Intro"
+            type: string
+          - name: "p"
+            label: "Paragraph"
+            type: text
+            list: true
+      - name: "pillars"
+        label: "Pillars"
+        type: string
+        list: true
+      - name: "moment"
+        label: "Closing line"
+        type: object
+        fields:
+          - name: "foot"
+            label: "Footnote line"
+            type: string
+          - name: "quote"
+            label: "Quote"
+            type: string
+      - name: "standard"
+        label: "Standard"
+        type: object
+        fields:
+          - name: "label"
+            label: "Section label"
+            type: string
+            list: true
+            description: "First item is the small number, second is the label."
+          - name: "foot"
+            label: "Footnote line"
+            type: string
+          - name: "h"
+            label: "Headline"
+            type: string
+            list: true
+            description: "One line per item. Put the accented word between asterisks, like *door*. Keep each line short."
+          - name: "p"
+            label: "Paragraph"
+            type: text
+          - name: "cta"
+            label: "Button text"
+            type: string
+      - name: "begin"
+        label: "Begin"
+        type: object
+        fields:
+          - name: "foot"
+            label: "Footnote line"
+            type: string
+          - name: "h"
+            label: "Headline"
+            type: string
+            list: true
+            description: "One line per item. Put the accented word between asterisks, like *door*. Keep each line short."
+          - name: "p"
+            label: "Paragraph"
+            type: string
+          - name: "cta2"
+            label: "Cta 2"
+            type: string
+  - name: "page-travelForm"
+    label: "Travel Discovery Form"
+    type: file
+    path: "content/page-travelForm.json"
+    fields:
+      - name: "title"
+        label: "Title"
+        type: string
+      - name: "desc"
+        label: "Search engine description"
+        type: text
+      - name: "label"
+        label: "Section label"
+        type: string
+        list: true
+        description: "First item is the small number, second is the label."
+      - name: "h"
+        label: "Headline"
+        type: string
+        list: true
+        description: "One line per item. Put the accented word between asterisks, like *door*. Keep each line short."
+      - name: "lead"
+        label: "Intro"
+        type: text
+      - name: "modes"
+        label: "Modes"
+        type: string
+        list: true
+      - name: "modeHelp"
+        label: "Mode Help"
+        type: string
+        list: true
+      - name: "optional"
+        label: "Optional"
+        type: string
+      - name: "send"
+        label: "Send"
+        type: string
+      - name: "sending"
+        label: "Sending"
+        type: string
+      - name: "privacy"
+        label: "Privacy"
+        type: string
+      - name: "consent"
+        label: "Consent"
+        type: string
+      - name: "consentLink"
+        label: "Consent Link"
+        type: string
+      - name: "errRequired"
+        label: "Err Required"
+        type: string
+      - name: "errConsent"
+        label: "Err Consent"
+        type: string
+      - name: "fail"
+        label: "Fail"
+        type: text
+      - name: "doneH"
+        label: "Done H"
+        type: string
+        list: true
+      - name: "doneP"
+        label: "Done P"
+        type: string
+      - name: "doneDev"
+        label: "Done Dev"
+        type: string
+      - name: "cta"
+        label: "Button text"
+        type: string
+      - name: "ctaH"
+        label: "Cta H"
+        type: string
+        list: true
+      - name: "ctaP"
+        label: "Cta P"
+        type: text
+      - name: "contact"
+        label: "Contact"
+        type: object
+        fields:
+          - name: "name"
+            label: "Name"
+            type: string
+          - name: "email"
+            label: "Email"
+            type: string
+          - name: "phone"
+            label: "Phone"
+            type: string
+          - name: "reach"
+            label: "Reach"
+            type: string
+          - name: "reachOptions"
+            label: "Reach Options"
+            type: string
+            list: true
+  - name: "page-notFound"
+    label: "Page not found"
+    type: file
+    path: "content/page-notFound.json"
+    fields:
+      - name: "title"
+        label: "Title"
+        type: string
+      - name: "desc"
+        label: "Search engine description"
+        type: string
+      - name: "h"
+        label: "Headline"
+        type: string
+        list: true
+        description: "One line per item. Put the accented word between asterisks, like *door*. Keep each line short."
+      - name: "p"
+        label: "Paragraph"
+        type: string
+      - name: "home"
+        label: "Home"
+        type: string
+      - name: "worlds"
+        label: "Worlds"
+        type: string
+  - name: "page-legal"
+    label: "Privacy Policy and Terms"
+    type: file
+    path: "content/page-legal.json"
+    fields:
+      - name: "updated"
+        label: "Updated"
+        type: string
+      - name: "privacy"
+        label: "Privacy"
+        type: object
+        fields:
+          - name: "title"
+            label: "Title"
+            type: string
+          - name: "desc"
+            label: "Search engine description"
+            type: string
+          - name: "h"
+            label: "Headline"
+            type: string
+            list: true
+            description: "One line per item. Put the accented word between asterisks, like *door*. Keep each line short."
+          - name: "intro"
+            label: "Intro paragraphs"
+            type: text
+            list: true
+          - name: "sections"
+            label: "Sections"
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{index}. {title}"
+            fields:
+              - name: "title"
+                label: "Title"
+                type: string
+              - name: "text"
+                label: "Text"
+                type: text
+                list: true
+      - name: "terms"
+        label: "Terms"
+        type: object
+        fields:
+          - name: "title"
+            label: "Title"
+            type: string
+          - name: "desc"
+            label: "Search engine description"
+            type: text
+          - name: "h"
+            label: "Headline"
+            type: string
+            list: true
+            description: "One line per item. Put the accented word between asterisks, like *door*. Keep each line short."
+          - name: "intro"
+            label: "Intro paragraphs"
+            type: text
+            list: true
+          - name: "sections"
+            label: "Sections"
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{index}. {title}"
+            fields:
+              - name: "title"
+                label: "Title"
+                type: string
+              - name: "text"
+                label: "Text"
+                type: text
+                list: true

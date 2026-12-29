@@ -70,10 +70,11 @@
     {
       id: 'beauty', name: 'Beauty', num: '01',
       title: ['Beauty,', 'at your *door*.'],
+      foot: 'The confidence of feeling like yourself.',
       promise: 'Nails, hair, brows, lashes and makeup, by artists we trust.',
       alt: 'A woman with an immaculate neutral manicure resting against a sunlit plaster wall by the water',
       intro: [
-        'The best hands in Miami are rarely the easiest to reach. Your concierge knows who they are, and when they are free.',
+        'The best hands in Miami are rarely the easiest to reach. Your concierge knows who they are, and when they are available.',
         'A standing manicure every other Thursday. A colorist before a trip. A makeup artist in your suite at six. You ask once. We keep it going.'
       ],
       moment: 'The same artist, the same standard, wherever the *day* takes you.',
@@ -127,7 +128,8 @@
     },
     {
       id: 'sustainability', name: 'Sustainability', num: '05',
-      title: ['Sustainability,', 'practiced *quietly*.'],
+      title: ['Considered luxury,', 'conscious *choices*.'],
+      foot: 'Greencastle Life · A life beautifully lived',
       promise: 'Partners, places and materials, chosen with care.',
       alt: 'A kitchen garden of herbs and citrus under a slatted timber pergola in morning light',
       intro: [
@@ -147,7 +149,7 @@
     },
     {
       id: 'lifestyle', name: 'Curated lifestyle', num: '06',
-      title: ['Lifestyle,', 'thoughtfully *curated*.'],
+      title: ['Lifestyle,', 'taken *care* of.'],
       promise: 'Private dining, celebrations and the everyday, taken care of.',
       alt: 'A long lantern-lit dinner table set beside a reflecting pool at dusk',
       intro: [
@@ -332,6 +334,7 @@
     },
     footer: {
       tagline: 'Living well, made effortless.',
+      foot: 'A life, considered.',
       newsLabel: 'Occasional notes from the estate',
       newsPlaceholder: 'Email address',
       newsThanks: 'Thank you. You are on the list.',
@@ -346,28 +349,36 @@
       desc: 'A private lifestyle concierge membership in Miami. Beauty, wellness, longevity, travel and extraordinary experiences, arranged around you by one personal concierge.',
       hero: {
         label: ['01', 'The arrival'],
-        h: ['Step *inside*.'],
-        sub: 'Beauty, wellness, longevity and travel, arranged around you, in Miami and wherever you are.',
-        cta2: 'See the six worlds', cta3: 'ZEAL membership', cue: 'Scroll to enter', skip: 'Skip intro'
+        h: ['Live with', '*intention*.'],
+        quote: 'The most meaningful luxury is the freedom to live in a way that feels like you.',
+        sub: 'Beauty, wellness, longevity and travel, brought together for you.',
+        cta2: 'See the six worlds', cta3: 'ZEAL membership', cue: 'Scroll to explore', skip: 'Skip intro'
       },
       welcome: {
-        label: ['02', 'Welcome in'],
+        label: ['02', 'Discover our world'],
         h: ['Welcome *in*.'],
-        line: 'A private membership for living well.',
-        tags: ['One concierge', 'Six worlds', 'Miami and beyond']
+        line: 'Travel, fitness and cultural experiences, with longevity and wellness at heart.',
+        tags: ['Beauty and wellness providers', 'Boutique hospitality', 'Journeys worth making'],
+        foot: 'Rooted in Miami. Open to the world.'
       },
       rooms: { hint: 'Choose a door to step inside', hintTouch: 'Tap a door to step inside' },
-      worlds: { label: ['03', 'Six worlds'], h: ['Six rooms,', 'one *door*.'] },
+      worlds: { label: ['03', 'Six worlds'], h: ['Six rooms,', 'one *door*.'], foot: 'Six pathways. Your own way through.' },
       arranged: {
-        label: ['04', 'Arranged around you'],
-        h: ['Wherever you are,', 'we *arrive*.'],
+        label: ['04', 'Brought together for you'],
+        h: ['Wherever or however', 'you *arrive*.'],
+        foot: 'Personal by nature. Thoughtful by design. Extraordinary in experience.',
         lead: 'Most of what we arrange comes to you. Home, hotel, office, or somewhere on the water.',
         steps: [
           ['Tell us how you live', 'A two-minute introduction. What you love, where you are, how often you would like us.'],
           ['Your concierge arranges everything', 'One person learns your preferences and books each service with partners we have vetted.'],
           ['You simply arrive', 'Or we do. The right people, in the right place, at the time you chose.']
         ],
-        places: ['At home', 'At your hotel', 'On the water', 'In the garden'],
+        places: [
+          ['At home', 'Your residence, set up and cleared away.'],
+          ['At your hotel', 'In your suite, coordinated with the front desk.'],
+          ['On the water', 'Aboard your yacht or a charter, docked or at sea.'],
+          ['In the garden', 'Outdoor settings at your home, villa or a partner’s estate.']
+        ],
         note: 'Eligible members can have services brought to them. Packages are encouraged: a morning of beauty, a week of wellness, a whole weekend away.'
       },
       membership: {
@@ -391,7 +402,8 @@
       begin: {
         label: ['08', 'Begin'],
         h: ['Tell us how', 'you *live*.'],
-        p: 'It takes about two minutes. Your concierge takes it from there.'
+        foot: 'Your next chapter starts with a conversation.',
+        p: 'Not sure how to make it all come together beautifully? Let’s do it together. It takes about two minutes.'
       }
     },
     world: {
@@ -404,8 +416,8 @@
       onLocP: 'Most services in this world can come to you. Your concierge will confirm what is possible where you are.',
       beginH: ['Begin with', '*{world}*.'],
       beginP: 'Open your introduction with this world already chosen.',
-      principlesLabel: 'How we choose',
-      principlesH: ['Four quiet', '*commitments*.'],
+      principlesLabel: 'Care, without compromise',
+      principlesH: ['Practiced', '*quietly*.'],
       draft: 'Draft for Joy to confirm'
     },
     /* Signature experiences: Greencastle's own service collection. Edited in the site editor (content/page-signature.json). */
@@ -1219,6 +1231,95 @@
         ]
       }
     },
+    affiliate: {
+      label: 'Affiliates',
+      h: ['Interested in being part', 'of our *journey*?'],
+      p: 'We welcome providers, boutique hotels and brands who share our standard of care. Tell us about your work and we will be in touch personally.',
+      cta: 'Become an affiliate'
+    },
+    philosophy: {
+      title: 'Life, thoughtfully curated | Greencastle Life',
+      desc: 'The Greencastle Life philosophy: beauty, wellbeing and extraordinary journeys, brought into one personal conversation, with intention in every detail.',
+      menu: 'Our philosophy',
+      hero: { label: ['01', 'The art of living well'], h: ['Life, thoughtfully', '*curated*.'], p: 'Beauty. Wellbeing. Extraordinary journeys. A more considered way to experience it all.' },
+      intent: {
+        label: ['02', 'The Greencastle philosophy'], foot: 'Intention in every detail',
+        h: ['A richer life.', 'A lighter *footprint*.'],
+        lead: 'The most meaningful luxury is the freedom to live in a way that feels like you.',
+        p: ['Greencastle Life brings beauty, wellness, longevity, travel and thoughtfully curated experiences into one personal conversation. We begin with what matters to you, then help shape the possibilities around it.',
+          'Care for people, place and the natural world informs our choices quietly, consistently, and with intention.']
+      },
+      pillars: ['Personal by nature', 'Thoughtful by design', 'Extraordinary in experience'],
+      moment: { foot: 'Less ordinary. More you.', quote: 'Make room for what *moves* you.' },
+      standard: {
+        label: ['03', 'Our underlying standard'], foot: 'Care, without compromise',
+        h: ['Considered luxury.', 'Conscious *choices*.'],
+        p: 'Sustainability is part of how we think, choose, and build relationships. We look beyond appearances to the care behind an experience.',
+        cta: 'Explore considered living'
+      },
+      begin: { foot: 'Your next chapter starts with a conversation.', h: ['How would you like', 'to *begin*?'], p: 'Share an idea, a need, or a wish worth pursuing.', cta2: 'Explore membership' }
+    },
+    travelForm: {
+      title: 'Travel Discovery | Greencastle Life',
+      desc: 'Tell Greencastle Life about your upcoming journey: where, when, how you like to travel and which details matter most.',
+      label: ['01', 'Travel discovery'],
+      h: ['Say more now.', 'Say less *later*.'],
+      lead: 'Tell us what you\u2019re looking forward to, how you like to travel, and which details matter most. We\u2019ll use your answers to shape a journey around you and the people joining you.',
+      modes: ['Travel Discovery', 'VIP Milestone'],
+      modeHelp: ['The full form. Share as much as you like in the optional sections.', 'A shorter form for a celebration or milestone journey.'],
+      optional: 'Optional',
+      send: 'Send to my travel advisor', sending: 'Sending',
+      privacy: 'Please keep passport numbers, payment details and account credentials out of this form.',
+      consent: 'I agree to be contacted by Greencastle Life about my journey, as described in the ',
+      consentLink: 'Privacy Policy',
+      errRequired: 'Please add your name and an email or phone number.',
+      errConsent: 'Please confirm we may contact you.',
+      fail: 'We could not send this just now. Your answers are still here. Please try again in a moment.',
+      doneH: ['Thank you for sharing', 'what *matters* to you.'],
+      doneP: 'We look forward to planning with you. Your travel advisor will be in touch personally.',
+      doneDev: 'Preview only: this form is not yet connected, so nothing was sent.',
+      cta: 'Open the Travel Discovery Form',
+      ctaH: ['Planning a', '*journey*?'],
+      ctaP: 'Say more now, say less later. Share the details once and we will shape the journey around you.',
+      contact: { name: 'Full name and preferred name', email: 'Email', phone: 'Phone number', reach: 'Best way to reach you', reachOptions: ['Email', 'Call', 'Text', 'WhatsApp'] },
+      long: [
+        { title: 'About you', fields: [
+          { id: 'who', label: 'Who\u2019s traveling?', help: 'Include the number of adults and children, and children\u2019s ages at the time of travel. Let us know if this is a solo, couples, family, friends, or business trip.' }] },
+        { title: 'Your upcoming trip', fields: [
+          { id: 'where', label: 'Where would you like to go?', help: 'Share any destinations you\u2019re considering, or tell us if you\u2019d like ideas.' },
+          { id: 'when', label: 'When would you like to travel?', help: 'Include preferred dates, how flexible they are, and ideal trip length.' },
+          { id: 'from', label: 'Where will everyone depart from?', help: 'Include alternate airports or separate departure cities if relevant.' },
+          { id: 'budget', label: 'What budget range feels comfortable?', help: 'Please specify the currency, whether it\u2019s for the group or per person, and what it should cover (flights, stays, transfers, experiences).' },
+          { id: 'priorities', label: 'What are your top priorities or non-negotiables?', help: 'Include anything already booked that we should plan around.' }] },
+        { title: 'How you like to travel', fields: [
+          { id: 'style', label: 'Travel style', help: 'Select any that fit.', options: ['Quiet luxury', 'Design-forward', 'Restorative', 'Adventurous', 'Cultural', 'Romantic', 'Family-centered', 'Social', 'Private'] },
+          { id: 'pace', label: 'Pace and structure', help: 'How much would you like planned, and how much time would you like to keep open?' },
+          { id: 'experiences', label: 'Experiences you\u2019d like included', options: ['Culinary experiences', 'Arts and culture', 'Beach or boating', 'Nature and adventure', 'Spa and wellness', 'Shopping'], other: 'Other' },
+          { id: 'stay', label: 'Preferred stay and room features', help: 'Think boutique hotel, resort, villa, wellness retreat, cruise, or safari lodge. Include room needs such as connecting rooms, a quiet location, an accessible room, or outdoor space.' },
+          { id: 'flights', label: 'Flight preferences', help: 'Share your preferred cabin, whether nonstop is a priority, and any favorite airlines.' },
+          { id: 'loyalty', label: 'Loyalty points or miles', help: 'If you\u2019d like us to consider them, list the relevant programs and approximate balances.' },
+          { id: 'practical', label: 'Practical needs', help: 'Share any dietary, allergy, mobility, accessibility, or other arrangements we should factor into planning. Flag any travel-document questions.' }] },
+        { title: 'Celebrations and personal touches', optional: true, fields: [
+          { id: 'occasion', label: 'Is there an occasion or milestone behind this trip?', help: 'Include the date if it\u2019s important.' },
+          { id: 'feel', label: 'How would you like it to feel?', help: 'Tell us what would make it special, whether it\u2019s dinner with everyone together, a quiet spa morning, or a surprise for someone you love. If it\u2019s a surprise, tell us who should receive planning updates.' }] },
+        { title: 'What to bring forward and what to avoid', optional: true, fields: [
+          { id: 'favorite', label: 'Tell us about a favorite past trip.', help: 'What made it memorable, and what would you happily do again?' },
+          { id: 'differently', label: 'What would you do differently?', help: 'Share any deal-breakers or past frustrations, such as long transfers, crowded properties, or a packed itinerary.' },
+          { id: 'wishlist', label: 'What\u2019s on your travel wish list?', help: 'Share up to 10 destinations or experiences, and mark the one you\u2019d most like to plan next.' }] },
+        { title: 'Working with your travel advisor', fields: [
+          { id: 'involved', label: 'How involved would you like to be?', single: true, options: ['Collaborate throughout', 'Check in on key decisions', 'Review a curated shortlist'] },
+          { id: 'spend', label: 'Where would you consider spending more, if anywhere?', help: 'For example, a nonstop flight, a larger suite, or an exceptional private experience.' },
+          { id: 'else', label: 'Anything else you\u2019d like us to know?' }] }
+      ],
+      short: [
+        { title: 'Your milestone', fields: [
+          { id: 'celebrating', label: 'What are you celebrating, and who\u2019s joining you?', help: 'Include group size and the ages of any children at the time of travel.' },
+          { id: 'wherewhen', label: 'Where and when would you like to go?', help: 'Include departure airport, the occasion date if relevant, and any scheduling flexibility.' },
+          { id: 'yours', label: 'What would make this journey feel like yours?', help: 'Share a must-have experience, a favorite detail from a past trip, or a long-held travel wish. Flag any surprise that should stay private.' },
+          { id: 'mind', label: 'What should we keep in mind?', help: 'Include any deal-breakers, dietary or accessibility needs, and flight cabin or accommodation preferences.' },
+          { id: 'budget', label: 'What budget range feels comfortable?', help: 'Specify currency, total or per traveler, and whether it includes flights.' }] }
+      ]
+    },
     notFound: {
       title: 'Not found | Greencastle Life', desc: 'This page could not be found.',
       h: ['This door leads', 'nowhere *yet*.'], p: 'The page you were looking for is not here. The front door is.',
@@ -1229,7 +1330,7 @@
       zealTitle: 'Request an invitation | ZEAL by Greencastle Life',
       zealHello: 'ZEAL \u00b7 A private membership by Greencastle Life',
       desc: 'Introduce yourself to Greencastle Life. A two-minute conversation with your concierge.',
-      card: 'Your Greencastle',
+      card: 'Your ZEAL',
       cardEmpty: 'Your answers will gather here.',
       back: 'Back', cont: 'Continue', skip: 'Skip', review: 'Review', send: 'Send to my concierge', sending: 'Sending',
       of: function (a, b) { return a + ' of ' + b; },
@@ -1240,7 +1341,7 @@
         name: { h: 'First, what should we *call* you?', help: 'First name is perfect.', ph: 'Your first name', err: 'A first name is all we need to begin.' },
         worlds: { hello: 'A pleasure, {name}.', h: 'What would you love *more* of, {name}?', help: 'Choose as many as you like.', err: 'Choose at least one world to continue.' },
         details: { h: 'Tell us a little *more*.', help: 'Optional. It helps your concierge prepare.' },
-        where: { h: 'Where should we *come* to you?', help: 'Choose the place you will most often be.', options: ['Home', 'Hotel', 'Office', 'Yacht', 'A partner location', 'It varies'], area: 'Neighborhood or ZIP (optional)' },
+        where: { h: 'Where should we *come* to you?', help: 'Choose as many as apply.', options: ['Home', 'Hotel', 'Office', 'Yacht', 'A partner location', 'It varies'], area: 'Neighborhood or ZIP (optional)' },
         rhythm: { h: 'How *often* would you like us?', help: 'You can change this at any time.', options: ['Once to start', 'Monthly', 'A few times a month', 'Weekly', 'Ongoing'] },
         who: { h: 'Who is this *for*?', help: 'So we can shape the right membership.', options: ['Just me', 'Me and a partner', 'My family', 'My company or team', 'My hotel or property', 'I represent a partner or provider'] },
         tier: { h: 'Which level feels *right*?', help: 'No commitment. Your concierge will help you choose.', options: ['Founders', 'Circle Society', 'Legacy', 'Help me choose'] },
@@ -1267,7 +1368,7 @@
   /* Page metadata for routes that are not in COPY above */
   var ROUTE_PATHS = {
     home: '/', services: '/services', membership: '/membership', 'companies-and-hotels': '/companies-and-hotels',
-    about: '/about', begin: '/begin', zeal: '/zeal', 'zeal-invitation': '/zeal/invitation', privacy: '/privacy', terms: '/terms', signature: '/signature', contact: '/contact'
+    about: '/about', begin: '/begin', zeal: '/zeal', 'zeal-invitation': '/zeal/invitation', privacy: '/privacy', terms: '/terms', signature: '/signature', contact: '/contact', philosophy: '/philosophy', 'travel-discovery': '/travel-discovery'
   };
   WORLDS.forEach(function (w) { ROUTE_PATHS[w.route] = w.path; });
 
@@ -1277,6 +1378,8 @@
     /* per clip: [source frame number, byte length] in the order the frames sit inside the pack file (a coarse pass first, then the gaps) */
     pack: {"ab":[[0,197326],[32,191116],[64,179778],[96,161470],[128,167552],[16,196282],[48,183642],[80,166142],[112,160144],[144,165936],[8,191118],[24,192702],[40,182332],[56,178648],[72,165208],[88,168020],[104,162094],[120,161272],[136,163046],[4,193920],[12,191230],[20,193984],[28,188504],[36,184578],[44,180848],[52,177178],[60,171710],[68,171100],[76,170680],[84,170702],[92,169662],[100,164646],[108,161772],[116,169694],[124,166272],[132,164912],[140,167014]],"bc":[[2,182792],[20,190546],[38,163308],[56,90822],[74,68038],[92,109644],[110,177368],[128,199130],[11,198546],[29,179592],[47,146086],[65,73076],[83,79018],[101,154078],[119,179132],[137,223044],[7,198156],[16,193942],[25,186488],[34,171978],[43,160844],[52,117128],[61,80850],[70,66874],[79,72478],[88,88320],[97,130126],[106,164776],[115,199034],[124,191706],[133,227478],[142,199760],[4,197648],[9,198552],[14,196638],[18,193844],[22,190014],[27,184156],[32,175498],[36,167762],[40,161256],[45,147770],[50,133246],[54,104658],[58,85316],[63,76398],[68,69278],[72,68824],[76,70442],[81,75150],[86,82744],[90,96250],[94,120710],[99,143092],[104,147234],[108,156376],[112,192768],[117,186612],[122,188222],[126,208906],[130,208338],[135,227596],[140,222060],[144,211106]],"cd":[[3,203070],[27,194730],[51,203124],[75,203646],[99,204150],[123,203350],[15,203558],[39,194100],[63,204546],[87,208124],[111,206250],[135,196910],[9,202100],[21,198380],[33,198646],[45,197320],[57,197572],[69,199054],[81,213610],[93,202178],[105,200770],[117,204812],[129,199170],[141,195686],[6,204190],[12,203546],[18,197954],[24,200958],[30,193984],[36,198358],[42,198050],[48,200164],[54,199526],[60,201126],[66,202096],[72,206794],[78,206530],[84,206638],[90,210804],[96,203640],[102,204856],[108,203278],[114,200686],[120,198658],[126,201710],[132,198940],[138,194348],[144,194954]]}, packM: {"ab":[[0,171774],[25,163496],[50,138708],[75,118392],[100,93048],[125,84370],[13,164838],[38,153792],[63,128320],[88,106526],[113,88062],[138,85766],[6,167274],[19,165440],[31,158334],[44,146218],[56,134682],[69,125038],[81,113222],[94,97946],[106,90144],[119,84294],[131,81530],[144,87108],[3,168910],[9,164558],[16,165306],[22,164478],[28,157074],[34,155824],[41,149178],[47,141852],[53,137830],[59,131460],[66,126848],[72,119120],[78,113282],[85,109264],[91,102284],[97,100192],[103,92880],[110,90784],[116,82650],[122,81856],[128,82278],[135,83246],[141,91716]],"bc":[[3,93798],[23,100342],[44,109622],[64,79446],[85,96032],[105,152354],[126,188144],[13,98194],[33,106446],[54,97070],[75,77668],[95,148666],[116,167260],[136,195484],[8,99532],[18,101320],[28,102300],[39,107290],[49,110448],[59,86894],[69,75542],[80,85558],[90,116684],[100,157198],[111,163928],[121,175104],[131,185586],[141,196660],[5,97802],[10,97920],[15,98824],[21,102246],[26,103328],[31,106724],[36,107360],[41,107630],[46,111662],[51,105600],[57,93768],[62,82462],[67,76914],[72,75286],[77,81760],[82,93574],[87,107228],[93,130620],[98,147976],[103,154730],[108,163490],[113,166692],[118,163478],[123,181092],[129,182828],[134,188644],[139,180644],[144,190458]],"cd":[[4,189022],[32,181298],[60,171758],[88,137546],[116,121008],[144,112290],[18,186690],[46,176960],[74,158912],[102,130740],[130,112422],[11,183708],[25,185994],[39,180200],[53,177478],[67,164636],[81,148044],[95,131440],[109,123568],[123,120142],[137,112494],[7,185824],[14,182546],[21,185388],[28,181636],[35,177738],[42,178464],[49,178226],[56,171930],[63,166034],[70,158320],[77,149146],[84,140638],[91,135072],[98,128878],[105,126476],[112,122934],[119,125534],[126,117078],[133,113706],[140,109830]]} };
   /* copy edited in the site editor (content/*.json, compiled to js/content.js) is laid over the defaults above */
+  /* the travel questionnaire's question list lives outside the editor: its shape is too irregular to edit safely there */
+  var TRAVEL_Q = { long: COPY.travelForm.long, short: COPY.travelForm.short }; delete COPY.travelForm.long; delete COPY.travelForm.short;
   var CN = window.GCL_CONTENT;
   if (CN) {
     var mergeIn = function (dst, src) {
@@ -1296,5 +1399,5 @@
       CONFIG.SOCIAL = { Instagram: S.instagram || '', LinkedIn: S.linkedin || '' };
     }
   }
-  window.GCL = { SEQ: SEQ, CONFIG: CONFIG, IMG: IMG, IMG_M: IMG_M, VID: VID, VID_M: VID_M, THUMB: THUMB, WORLDS: WORLDS, SERVICES: SERVICES, COPY: COPY, ROUTE_PATHS: ROUTE_PATHS };
+  window.GCL = { SEQ: SEQ, CONFIG: CONFIG, IMG: IMG, IMG_M: IMG_M, VID: VID, VID_M: VID_M, THUMB: THUMB, WORLDS: WORLDS, SERVICES: SERVICES, COPY: COPY, ROUTE_PATHS: ROUTE_PATHS, TRAVEL_Q: TRAVEL_Q };
 })();

@@ -24,7 +24,7 @@
 
   function fresh() {
     return { step: 0, started: false, done: false, sending: false, returnToReview: false, dev: false, openedFrom: null,
-      a: { name: '', worlds: [], details: {}, where: '', area: '', rhythm: null, who: '', when: '', month: '', membership: false,
+      a: { name: '', worlds: [], details: {}, where: [], area: '', rhythm: null, who: '', when: '', month: '', membership: false,
         contact: { fullName: '', email: '', mobile: '', method: '', time: '', consent: false }, note: '' } };
   }
   st = fresh(); syncSteps();
@@ -69,7 +69,7 @@
     if (a.worlds.length) r.push(['worlds', L.worlds, a.worlds.map(function (id) { return worldBy(id).name; }).join(', ')]);
     var det = []; a.worlds.forEach(function (id) { (a.details[id] || []).forEach(function (d) { det.push(d); }); });
     if (det.length) r.push(['details', L.details, det.join(', ')]);
-    if (a.where) r.push(['where', L.where, a.where + (a.area ? ' · ' + a.area : '')]);
+    if (a.where.length || a.area) r.push(['where', L.where, a.where.join(', ') + (a.area ? (a.where.length ? ' · ' : '') + a.area : '')]);
     if (a.rhythm !== null) r.push(['rhythm', L.rhythm, Q.rhythm.options[a.rhythm]]);
     if (a.who) r.push(['who', L.who, a.who]);
     if (a.when) r.push(['when', L.when, a.when + (a.when === Q.when.options[2] && a.month ? ' · ' + a.month : '')]);
@@ -157,7 +157,7 @@
       }).join('');
     },
     where: function () {
-      return head('where') + optList(Q.where.options, st.a.where) + '<div class="field" style="max-width:420px;margin-top:8px"><label for="fArea">' + Q.where.area + '</label>' +
+      return head('where') + '<div class="opts" role="group" aria-labelledby="inkH">' + Q.where.options.map(function (o, i) { return '<button type="button" class="opt" aria-pressed="' + (st.a.where.indexOf(o) > -1) + '" data-v="' + esc(o) + '">' + kbd(i + 1) + '<span>' + esc(o) + '</span></button>'; }).join('') + '</div>' + '<div class="field" style="max-width:420px;margin-top:8px"><label for="fArea">' + Q.where.area + '</label>' +
         '<input id="fArea" name="postal-code" type="text" autocomplete="postal-code" maxlength="60" value="' + esc(st.a.area) + '"></div>';
     },
     rhythm: function () {
@@ -202,7 +202,11 @@
       }); });
     },
     where: function (r) {
-      radios(r, '[data-v]', function (v) { st.a.where = v; setBg(G.THUMB(PLACE_BG[v] || 'keyframe-c-courtyard')); });
+      $$('.opt[data-v]', r).forEach(function (b) { b.addEventListener('click', function () {
+        var v = b.dataset.v, i = st.a.where.indexOf(v);
+        if (i > -1) st.a.where.splice(i, 1); else { st.a.where = Q.where.options.filter(function (o) { return o === v || st.a.where.indexOf(o) > -1; }); setBg(G.THUMB(PLACE_BG[v] || 'keyframe-c-courtyard')); }
+        b.setAttribute('aria-pressed', String(i < 0)); st.started = true; paint(); setErr('');
+      }); });
       $('#fArea', r).addEventListener('input', function (e) { st.a.area = clean(e.target.value); paint(); });
     },
     rhythm: function (r) {
@@ -344,7 +348,7 @@
       firstName: a.name.trim(),
       worlds: a.worlds.slice(),
       interests: JSON.parse(JSON.stringify(a.details)),
-      location: { place: a.where, area: a.area },
+      location: { place: a.where.join(', '), places: a.where.slice(), area: a.area },
       rhythm: a.rhythm === null ? '' : Q.rhythm.options[a.rhythm],
       audience: a.who,
       timing: { when: a.when, month: a.when === Q.when.options[2] ? a.month : '' },
@@ -375,9 +379,11 @@
       '<h2 class="ink-h" id="inkH" tabindex="-1">' + inlineEm(fill(C.done.h)) + '</h2><p class="ink-help">' + C.done.p + '</p>' +
       (st.dev ? '<p class="ink-preview">' + COPY.common.preview + '</p>' : '') +
       '<div class="pcard" data-done-card></div>' +
+      (st.a.worlds.indexOf('travel') > -1 ? '<p class="ink-help" style="margin-top:18px">' + esc(COPY.travelForm.ctaP) + ' <a class="ulink" href="#travel-discovery" data-done-travel>' + esc(COPY.travelForm.cta) + '</a></p>' : '') +
       '<div class="row"><button type="button" class="btn" data-done="home"><span>' + C.done.home + '</span>' + h.ARR + '</button><button type="button" class="btn btn--line" data-done="worlds"><span>' + C.done.worlds + '</span>' + h.ARR + '</button></div></div>', 1, function (el) {
       paintCard($('[data-done-card]', el), false, false);
       setTimeout(function () { $('#inkDoneMark', el).classList.add('in'); $('#inkH', el).focus({ preventScroll: true }); }, 420);
+      var tl = $('[data-done-travel]', el); if (tl) tl.addEventListener('click', function (e) { e.preventDefault(); doClose({ keepHistory: true }); history.replaceState({ r: 'home' }, '', location.pathname + location.search); G.navigate('travel-discovery'); });
       $$('[data-done]', el).forEach(function (b) { b.addEventListener('click', function () { leaveTo(b.dataset.done === 'worlds' ? 'worlds' : null); }); });
     });
     $('#live').textContent = fill(C.done.h).replace(/\*/g, '') + ' ' + C.done.p;

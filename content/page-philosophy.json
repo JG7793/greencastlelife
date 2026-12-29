@@ -1,0 +1,63 @@
+{
+  "title": "Life, thoughtfully curated | Greencastle Life",
+  "desc": "The Greencastle Life philosophy: beauty, wellbeing and extraordinary journeys, brought into one personal conversation, with intention in every detail.",
+  "menu": "Our philosophy",
+  "hero": {
+    "label": [
+      "01",
+      "The art of living well"
+    ],
+    "h": [
+      "Life, thoughtfully",
+      "*curated*."
+    ],
+    "p": "Beauty. Wellbeing. Extraordinary journeys. A more considered way to experience it all."
+  },
+  "intent": {
+    "label": [
+      "02",
+      "The Greencastle philosophy"
+    ],
+    "foot": "Intention in every detail",
+    "h": [
+      "A richer life.",
+      "A lighter *footprint*."
+    ],
+    "lead": "The most meaningful luxury is the freedom to live in a way that feels like you.",
+    "p": [
+      "Greencastle Life brings beauty, wellness, longevity, travel and thoughtfully curated experiences into one personal conversation. We begin with what matters to you, then help shape the possibilities around it.",
+      "Care for people, place and the natural world informs our choices quietly, consistently, and with intention."
+    ]
+  },
+  "pillars": [
+    "Personal by nature",
+    "Thoughtful by design",
+    "Extraordinary in experience"
+  ],
+  "moment": {
+    "foot": "Less ordinary. More you.",
+    "quote": "Make room for what *moves* you."
+  },
+  "standard": {
+    "label": [
+      "03",
+      "Our underlying standard"
+    ],
+    "foot": "Care, without compromise",
+    "h": [
+      "Considered luxury.",
+      "Conscious *choices*."
+    ],
+    "p": "Sustainability is part of how we think, choose, and build relationships. We look beyond appearances to the care behind an experience.",
+    "cta": "Explore considered living"
+  },
+  "begin": {
+    "foot": "Your next chapter starts with a conversation.",
+    "h": [
+      "How would you like",
+      "to *begin*?"
+    ],
+    "p": "Share an idea, a need, or a wish worth pursuing.",
+    "cta2": "Explore membership"
+  }
+}

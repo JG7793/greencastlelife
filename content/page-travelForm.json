@@ -1,0 +1,54 @@
+{
+  "title": "Travel Discovery | Greencastle Life",
+  "desc": "Tell Greencastle Life about your upcoming journey: where, when, how you like to travel and which details matter most.",
+  "label": [
+    "01",
+    "Travel discovery"
+  ],
+  "h": [
+    "Say more now.",
+    "Say less *later*."
+  ],
+  "lead": "Tell us what you’re looking forward to, how you like to travel, and which details matter most. We’ll use your answers to shape a journey around you and the people joining you.",
+  "modes": [
+    "Travel Discovery",
+    "VIP Milestone"
+  ],
+  "modeHelp": [
+    "The full form. Share as much as you like in the optional sections.",
+    "A shorter form for a celebration or milestone journey."
+  ],
+  "optional": "Optional",
+  "send": "Send to my travel advisor",
+  "sending": "Sending",
+  "privacy": "Please keep passport numbers, payment details and account credentials out of this form.",
+  "consent": "I agree to be contacted by Greencastle Life about my journey, as described in the ",
+  "consentLink": "Privacy Policy",
+  "errRequired": "Please add your name and an email or phone number.",
+  "errConsent": "Please confirm we may contact you.",
+  "fail": "We could not send this just now. Your answers are still here. Please try again in a moment.",
+  "doneH": [
+    "Thank you for sharing",
+    "what *matters* to you."
+  ],
+  "doneP": "We look forward to planning with you. Your travel advisor will be in touch personally.",
+  "doneDev": "Preview only: this form is not yet connected, so nothing was sent.",
+  "cta": "Open the Travel Discovery Form",
+  "ctaH": [
+    "Planning a",
+    "*journey*?"
+  ],
+  "ctaP": "Say more now, say less later. Share the details once and we will shape the journey around you.",
+  "contact": {
+    "name": "Full name and preferred name",
+    "email": "Email",
+    "phone": "Phone number",
+    "reach": "Best way to reach you",
+    "reachOptions": [
+      "Email",
+      "Call",
+      "Text",
+      "WhatsApp"
+    ]
+  }
+}

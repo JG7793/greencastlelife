@@ -10,10 +10,11 @@
       ],
       "promise": "Nails, hair, brows, lashes and makeup, by artists we trust.",
       "intro": [
-        "The best hands in Miami are rarely the easiest to reach. Your concierge knows who they are, and when they are free.",
+        "The best hands in Miami are rarely the easiest to reach. Your concierge knows who they are, and when they are available.",
         "A standing manicure every other Thursday. A colorist before a trip. A makeup artist in your suite at six. You ask once. We keep it going."
       ],
       "moment": "The same artist, the same standard, wherever the *day* takes you.",
+      "foot": "The confidence of feeling like yourself.",
       "chips": [
         "Nails",
         "Hair",
@@ -91,8 +92,8 @@
       "name": "Sustainability",
       "num": "05",
       "title": [
-        "Sustainability,",
-        "practiced *quietly*."
+        "Considered luxury,",
+        "conscious *choices*."
       ],
       "promise": "Partners, places and materials, chosen with care.",
       "intro": [
@@ -100,6 +101,7 @@
         "This world is less a list of services than a way of choosing. It runs through every other room in the house."
       ],
       "moment": "Care is not a category. It is how we *choose*.",
+      "foot": "Greencastle Life · A life beautifully lived",
       "chips": [
         "Conscious choices across every service"
       ],
@@ -111,7 +113,7 @@
       "num": "06",
       "title": [
         "Lifestyle,",
-        "thoughtfully *curated*."
+        "taken *care* of."
       ],
       "promise": "Private dining, celebrations and the everyday, taken care of.",
       "intro": [

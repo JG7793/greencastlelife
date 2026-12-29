@@ -7,28 +7,31 @@
       "The arrival"
     ],
     "h": [
-      "Step *inside*."
+      "Live with",
+      "*intention*."
     ],
-    "sub": "Beauty, wellness, longevity and travel, arranged around you, in Miami and wherever you are.",
+    "quote": "The most meaningful luxury is the freedom to live in a way that feels like you.",
+    "sub": "Beauty, wellness, longevity and travel, brought together for you.",
     "cta2": "See the six worlds",
     "cta3": "ZEAL membership",
-    "cue": "Scroll to enter",
+    "cue": "Scroll to explore",
     "skip": "Skip intro"
   },
   "welcome": {
     "label": [
       "02",
-      "Welcome in"
+      "Discover our world"
     ],
     "h": [
       "Welcome *in*."
     ],
-    "line": "A private membership for living well.",
+    "line": "Travel, fitness and cultural experiences, with longevity and wellness at heart.",
     "tags": [
-      "One concierge",
-      "Six worlds",
-      "Miami and beyond"
-    ]
+      "Beauty and wellness providers",
+      "Boutique hospitality",
+      "Journeys worth making"
+    ],
+    "foot": "Rooted in Miami. Open to the world."
   },
   "rooms": {
     "hint": "Choose a door to step inside",
@@ -42,17 +45,19 @@
     "h": [
       "Six rooms,",
       "one *door*."
-    ]
+    ],
+    "foot": "Six pathways. Your own way through."
   },
   "arranged": {
     "label": [
       "04",
-      "Arranged around you"
+      "Brought together for you"
     ],
     "h": [
-      "Wherever you are,",
-      "we *arrive*."
+      "Wherever or however",
+      "you *arrive*."
     ],
+    "foot": "Personal by nature. Thoughtful by design. Extraordinary in experience.",
     "lead": "Most of what we arrange comes to you. Home, hotel, office, or somewhere on the water.",
     "steps": [
       {
@@ -69,10 +74,22 @@
       }
     ],
     "places": [
-      "At home",
-      "At your hotel",
-      "On the water",
-      "In the garden"
+      {
+        "title": "At home",
+        "text": "Your residence, set up and cleared away."
+      },
+      {
+        "title": "At your hotel",
+        "text": "In your suite, coordinated with the front desk."
+      },
+      {
+        "title": "On the water",
+        "text": "Aboard your yacht or a charter, docked or at sea."
+      },
+      {
+        "title": "In the garden",
+        "text": "Outdoor settings at your home, villa or a partner’s estate."
+      }
     ],
     "note": "Eligible members can have services brought to them. Packages are encouraged: a morning of beauty, a week of wellness, a whole weekend away."
   },
@@ -124,6 +141,7 @@
       "Tell us how",
       "you *live*."
     ],
-    "p": "It takes about two minutes. Your concierge takes it from there."
+    "foot": "Your next chapter starts with a conversation.",
+    "p": "Not sure how to make it all come together beautifully? Let’s do it together. It takes about two minutes."
   }
 }
