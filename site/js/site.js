@@ -188,7 +188,7 @@
      A section built on a full-bleed picture (data-media) does not change the page color at all:
      the page takes the color of the next plain section and the picture's edges dissolve into it.
      Only where plain sections flip between light and dark does content cross-fade. */
-  var RGB = { 'light': [245, 243, 235], 'light:stone': [232, 228, 216], 'dark': [23, 39, 31], 'dark:deep': [16, 28, 24], 'dark:zeal': [14, 14, 15], 'dark:zeal-flat': [20, 20, 21], 'dark:zeal-char': [30, 31, 33], 'dark:zeal-bronze': [36, 30, 22], 'dark:zeal-green': [17, 27, 23] };
+  var RGB = { 'light': [245, 243, 235], 'light:stone': [232, 228, 216], 'dark': [15, 59, 46], 'dark:deep': [10, 42, 33], 'dark:zeal': [14, 14, 15], 'dark:zeal-flat': [20, 20, 21], 'dark:zeal-char': [30, 31, 33], 'dark:zeal-bronze': [36, 30, 22], 'dark:zeal-green': [17, 27, 23] };
   function toneKey(s) { return s.dataset.tone + (s.dataset.surface ? ':' + s.dataset.surface : ''); }
   function initBlend(root) {
     var foot = $('#foot'), bd = $('#backdrop'), body = doc.body, i;

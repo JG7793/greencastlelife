@@ -3,8 +3,8 @@
    Palette, type and easing are tokens. Use only these.
    ========================================================================== */
 :root {
-  --forest: #17271F;
-  --deepest: #101C18;
+  --forest: #0F3B2E;
+  --deepest: #0A2A21;
   --cream: #F5F3EB;
   --stone: #E8E4D8;
   --gold: #B49A61;
@@ -15,8 +15,8 @@
   --body: #67695E;
 
   --cream-rgb: 245, 243, 235;
-  --forest-rgb: 23, 39, 31;
-  --deepest-rgb: 16, 28, 24;
+  --forest-rgb: 15, 59, 46;
+  --deepest-rgb: 10, 42, 33;
   --gold-rgb: 180, 154, 97;
 
   --serif: "Instrument Serif", "Instrument Serif Fallback", "Times New Roman", serif;
@@ -998,7 +998,7 @@ button.btn.btn--lg { font-size: 12.5px; } button.btn.btn--sm { font-size: 10.5px
 .svc-go .arr { width: 13px; height: 9px; }
 .svc-link:focus-visible { outline: 2px solid var(--forest); outline-offset: -2px; }
 @media (hover: hover) { .svc-link:hover { background: rgba(255, 255, 255, 0.55); } .svc-link:hover .svc-go { background: var(--forest); color: var(--cream); transform: translate3d(4px, 0, 0); } }
-.tools { box-shadow: 0 10px 30px -18px rgba(23, 39, 31, 0.35); }
+.tools { box-shadow: 0 10px 30px -18px rgba(15, 59, 46, 0.35); }
 .chip[aria-pressed="true"] { background: var(--forest); color: var(--cream); }
 /* Companies: the new on-site section */
 .onsite-list { margin-top: clamp(36px, 5vw, 72px); }
@@ -1066,7 +1066,7 @@ button.btn.btn--lg { font-size: 12.5px; } button.btn.btn--sm { font-size: 10.5px
 .contact-sub { color: var(--body); font-size: 0.95rem; }
 @media (min-width: 900px) { .contact-ways { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--gap); border-top: 0; } .contact-ways li { border-top: 1px solid var(--hair); border-bottom: 0; } }
 .founder .split-copy { display: flex; flex-direction: column; gap: 22px; }
-.founder-arch { background: linear-gradient(180deg, #1d3328 0%, var(--forest) 55%, #101c18 100%); display: flex; align-items: center; justify-content: center; }
+.founder-arch { background: linear-gradient(180deg, #16503E 0%, var(--forest) 55%, #0A2A21 100%); display: flex; align-items: center; justify-content: center; }
 .founder-arch::after { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(var(--gold-rgb), 0.5); border-radius: 999px 999px 0 0; pointer-events: none; }
 .founder-mono span { font-family: var(--serif); font-weight: 300; font-size: clamp(5rem, 11vw, 9rem); letter-spacing: 0.04em; color: var(--champagne); line-height: 1; }
 .founder-arch figcaption { position: absolute; left: 0; right: 0; bottom: clamp(28px, 4vw, 44px); text-align: center; font: 500 12px/1.7 var(--sans); letter-spacing: 0.24em; text-transform: uppercase; color: var(--cream); }

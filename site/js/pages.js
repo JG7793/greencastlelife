@@ -173,7 +173,7 @@
   function initWalk(root) {
     var s = $('.walk', root); if (!s) return null;
     if (env.RM) { /* reduced motion: the scrubbed sequence becomes two still scenes */
-      $$('[data-still]', s).forEach(function (el) { el.style.backgroundImage = 'linear-gradient(180deg, rgba(16,28,24,.42) 0%, rgba(16,28,24,.1) 40%, rgba(16,28,24,.78) 100%), url("' + el.dataset.still + '")'; });
+      $$('[data-still]', s).forEach(function (el) { el.style.backgroundImage = 'linear-gradient(180deg, rgba(10,42,33,.42) 0%, rgba(10,42,33,.1) 40%, rgba(10,42,33,.78) 100%), url("' + el.dataset.still + '")'; });
       return null;
     }
     var phone = env.phone(), V = phone ? G.VID_M : VID;
