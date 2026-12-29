@@ -40,7 +40,7 @@
    */
   window.submitIntake = function submitIntake(payload) {
     if (CONFIG.INTAKE_ENDPOINT) {
-      return fetch(CONFIG.INTAKE_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      return fetch(CONFIG.INTAKE_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
         .then(function (r) { if (!r.ok) throw new Error('Intake failed with status ' + r.status); return { ok: true }; });
     }
     /* DEVELOPMENT ONLY. Nothing is sent. The payload is logged and the confirmation is shown,
@@ -55,7 +55,7 @@
   /** subscribeNewsletter(email) — same contract as submitIntake. */
   window.subscribeNewsletter = function subscribeNewsletter(email) {
     if (CONFIG.NEWSLETTER_ENDPOINT) {
-      return fetch(CONFIG.NEWSLETTER_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email }) })
+      return fetch(CONFIG.NEWSLETTER_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ email: email }) })
         .then(function (r) { if (!r.ok) throw new Error('Subscribe failed with status ' + r.status); return { ok: true }; });
     }
     if (CONFIG.DEV_MODE) { /* DEVELOPMENT ONLY: logged, not sent. */

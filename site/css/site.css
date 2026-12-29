@@ -7,9 +7,9 @@
   --deepest: #0A2A21;
   --cream: #F5F3EB;
   --stone: #E8E4D8;
-  --gold: #B49A61;
+  --gold: #C9A971;
   --gold-deep: #8C794C;
-  --champagne: #C8BD9F;
+  --champagne: #D6C7A0;
   --sage: #74806C;
   --ink: #202A23;
   --body: #67695E;
@@ -17,7 +17,7 @@
   --cream-rgb: 245, 243, 235;
   --forest-rgb: 15, 59, 46;
   --deepest-rgb: 10, 42, 33;
-  --gold-rgb: 180, 154, 97;
+  --gold-rgb: 201, 169, 113;
 
   --serif: "Instrument Serif", "Instrument Serif Fallback", "Times New Roman", serif;
   --sans: "Geist", "Geist Fallback", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
