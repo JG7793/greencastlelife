@@ -795,18 +795,18 @@
   function affiliateSec(tone, surface) {
     var F = COPY.affiliate;
     return sec({ cls: 'aff', tone: tone, surface: surface, label: F.label, attrs: 'data-nopill' },
-      '<div class="wrap split" style="align-items:center"><div class="split-copy"><p class="label" data-r>' + esc(F.label) + '</p>' + hl(F.h, 'h2', 'h-sec') + '</div>' +
-      '<div class="split-media stack" style="max-width:none"><p class="lead" data-r>' + esc(F.p) + '</p><div data-r>' + btn(F.cta, '#begin', '', 'data-ctx-who="partner" data-track="partner_click"') + '</div></div></div>');
+      '<div class="wrap split" style="align-items:center"><div class="split-copy"><p class="label" data-r>' + esc(F.label) + '</p>' + hl(F.h, 'h2', 'h-sec') + '<p class="lead" data-r style="margin-top:28px">' + esc(F.p) + '</p><div data-r style="margin-top:28px">' + btn(F.cta, '#begin', '', 'data-ctx-who="partner" data-track="partner_click"') + '</div></div>' +
+      '<div class="split-media">' + archFig(IMG.sideAffiliate, 'A travertine console with folded linen, a brass bowl and a monstera leaf beside an arched doorway to a garden') + '</div></div>');
   }
 
   /* ========================================================== PHILOSOPHY */
   function philosophy() {
     var P = COPY.philosophy, T = P.intent, S = P.standard, B = P.begin;
-    var html = pageHero({ quiet: true, img: IMG.c || IMG.aboutHero, alt: '', label: P.hero.label, h: P.hero.h, p: P.hero.p, extra: fnote(COPY.home.welcome.foot, 'style="--d:.45s"') }) +
+    var html = pageHero({ quiet: true, img: IMG.aboutPhilosophy, alt: '', label: P.hero.label, h: P.hero.h, p: P.hero.p, extra: fnote(COPY.home.welcome.foot, 'style="--d:.45s"') }) +
       sec({ tone: 'light' }, '<div class="wrap split" style="align-items:start"><div class="split-copy">' + label(T.label) + fnote(T.foot) + hl(T.h, 'h2', 'h-sec') + '</div>' +
         '<div class="split-media stack" style="max-width:none"><p class="lead" data-r style="font-size:clamp(1.35rem,2.1vw,2rem);line-height:1.3">' + esc(T.lead) + '</p>' + T.p.map(function (x) { return '<p data-r>' + esc(x) + '</p>'; }).join('') + '</div></div>') +
       sec({ cls: 'pillars', tone: 'light', surface: 'stone' }, '<div class="wrap"><ul class="pillar-list">' + P.pillars.map(function (x, i) { return '<li data-r style="--d:' + (i * 0.1) + 's"><span class="num" aria-hidden="true">0' + (i + 1) + '</span><h3>' + esc(x) + '</h3></li>'; }).join('') + '</ul></div>') +
-      sec({ cls: 'moment', tone: 'dark', surface: 'deep', attrs: 'data-media' }, '<div class="moment-media" aria-hidden="true"><div class="par">' + img(MOMENT.lifestyle, '', '', '100vw') + '</div><i class="edge edge-t"></i><i class="edge edge-b"></i></div>' +
+      sec({ cls: 'moment', tone: 'dark', surface: 'deep', attrs: 'data-media' }, '<div class="moment-media" aria-hidden="true"><div class="par">' + img(IMG.aboutTable, '', '', '100vw') + '</div><i class="edge edge-t"></i><i class="edge edge-b"></i></div>' +
         '<div class="wrap">' + fnote(P.moment.foot) + '<p class="quote hl" data-r>' + inlineEm(P.moment.quote) + '</p></div>') +
       sec({ tone: 'light' }, '<div class="wrap split" style="align-items:start"><div class="split-copy">' + label(S.label) + fnote(S.foot) + hl(S.h, 'h2', 'h-sec') + '</div>' +
         '<div class="split-media stack" style="max-width:none"><p class="lead" data-r>' + esc(S.p) + '</p><div data-r>' + tlink(S.cta, '#worlds-sustainability') + '</div></div></div>') +

@@ -43,7 +43,7 @@
     side: { beauty: A + 'img/side-beauty.webp', wellness: A + 'img/side-wellness.webp', longevity: A + 'img/side-longevity.webp', travel: A + 'img/side-travel.webp', sustainability: A + 'img/side-sustainability.webp', lifestyle: A + 'img/side-lifestyle.webp' },
     stackHotel: A + 'img/stack-hotel.webp', stackWater: A + 'img/stack-water.webp', stackGarden: A + 'img/stack-garden.webp',
     band: A + 'img/band-companies.webp', hotelSuite: A + 'img/hotel-suite.webp',
-    aboutHero: A + 'img/about-hero.webp', aboutApproach: A + 'img/about-approach.webp', aboutPartners: A + 'img/about-partners.webp', aboutPlace: A + 'img/about-place.webp',
+    aboutHero: A + 'img/about-hero.webp', aboutApproach: A + 'img/about-approach.webp', aboutPartners: A + 'img/about-partners.webp', aboutPlace: A + 'img/about-place.webp', aboutPhilosophy: A + 'img/about-philosophy.webp', aboutTable: A + 'img/about-table.webp', sideAffiliate: A + 'img/side-affiliate.webp',
     zealRhythm: A + 'img/zeal-rhythm.webp', zealMoments: A + 'img/zeal-moments.webp'
   };
   var IMG_M = {
